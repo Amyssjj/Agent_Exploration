@@ -1,0 +1,5 @@
+investigation,group,week_a,week_b,users_week_a,users_week_b,change,share_of_drop,how
+"Jun 2026, iOS reminders late",iOS,2026-06-08,2026-06-22,250000,241000,-9000,90.0%,change ÷ total change
+"Jun 2026, iOS reminders late",Android,2026-06-08,2026-06-22,210000,209100,-900,9.0%,change ÷ total change
+"Jun 2026, iOS reminders late",Web,2026-06-08,2026-06-22,40000,39900,-100,1.0%,change ÷ total change
+"Jun 2026, iOS reminders late",Total (everyone),2026-06-08,2026-06-22,500000,490000,-10000,100.0%,"Dana's note: Share of the drop = the group's change ÷ the change in the total, same two full weeks. The total is everyone: every platform, new and returning."

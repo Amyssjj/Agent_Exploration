@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit map</title>
+<style>
+:root{--ink:#101318;--ink2:#3c4048;--mut:#6b7280;--line:#e3e6ea;--bg:#f6f7f9;--card:#fff;--o:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f1f3f5;--ink2:#c9ced6;--mut:#9aa1ab;--line:#2c3038;--bg:#15171b;--card:#1d2025;--o:#ff9a5c}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding:28px 16px}
+main{max-width:1080px;margin:0 auto}
+.eb{font:600 12px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:8px}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px;max-width:70ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font-weight:600}
+.loop span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.loop i{font-style:normal;color:var(--mut)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.v{font-weight:700;white-space:nowrap}
+td.p b{display:inline-block;white-space:nowrap;border-radius:8px;padding:3px 10px;font-size:14px}
+.sk{background:#f3ecfd;color:#6a2fb0}.rs{background:#e6f4ea;color:#137333}.ag{background:#fff0e6;color:#c2410c}.sc{background:#e0f4f4;color:#0b6b6b}.in{background:#eef3fd;color:#2f5bb7}.wf{background:#fdf1d6;color:#8a5300}.br{background:#eceef1;color:#3c4048}
+td small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+td.w code{font:12.5px ui-monospace,Menlo,monospace;color:var(--ink2)}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--o);margin-bottom:6px}
+@media (max-width:760px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:4px 14px}.foot{grid-template-columns:1fr}}
+@media print{body{background:#fff;padding:0;font-size:12.5px}@page{size:landscape;margin:12mm}h1{font-size:22px}.box,table{break-inside:avoid}}
+</style></head><body><main>
+<div class="eb">Kettlebird case · keep this open</div>
+<h1>Habit map: what your team does → what the agent gets</h1>
+<p class="sub">Every piece you build is a habit your team already has. Sort the habit by its verb, and the verb tells you the piece. The words don't change; they move somewhere the agent reads.</p>
+<div class="loop"><span>Spot the mistake</span><i>→</i><span>What does my team do about it?</span><i>→</i><span>Add that one piece</span><i>→</i><span>Run the same prompt again</span></div>
+<table>
+<thead><tr><th>When the agent…</th><th>A real team would…</th><th>Verb</th><th>So you add</th><th>Where it lives</th><th>Step</th></tr></thead>
+<tbody>
+<tr><td>doesn't know the team's gotchas</td><td>have a new analyst read the wiki<small>"Read this before your first analysis."</small></td><td class="v">Read</td><td class="p"><b class="sk">Know-how skill</b></td><td class="w">Your team docs, copied in<small><code>.agents/skills/team-know-how</code></small></td><td>1</td></tr>
+<tr><td>digs in without checking with you</td><td>check with the PM before digging in<small>"Show me what you found and your list, then wait for my yes."</small></td><td class="v">Meet</td><td class="p"><b class="rs">Check-in line</b></td><td class="w">One line in your prompt<small>Later saved in /investigate</small></td><td>2</td></tr>
+<tr><td>checks its own work or falls back to a read-only reviewer</td><td>ask an independent reviewer to recompute every number<small>"Use the raw tables, not my write-up."</small></td><td class="v">Ask</td><td class="p"><b class="ag">Checker</b></td><td class="w">A fresh pro helper agent<small><code>.agents/agents/checker.md</code></small></td><td>3</td></tr>
+<tr><td>writes throwaway Python that can drift</td><td>use Dana's sizing sheet<small>"Share of the drop = the group's change ÷ the change in the total."</small></td><td class="v">Calculate</td><td class="p"><b class="sc">Script</b></td><td class="w">Inside the know-how skill<small><code>team-know-how/scripts/share_of_change.py</code></small></td><td>4</td></tr>
+<tr><td>repeats a memo/formatting miss you fixed in chat</td><td>save the rule permanently after review<small>"Save this rule for every future memo."</small></td><td class="v">Write down</td><td class="p"><b class="in">/learn</b></td><td class="w">Creates an always-on rule (you approve)<small><code>.agents/rules/investigation-memo.md</code></small></td><td>5</td></tr>
+<tr><td>needs you to line all five steps up</td><td>follow "how we investigate," in order</td><td class="v">Connect</td><td class="p"><b class="wf">/investigate</b></td><td class="w">One more skill (with both human gates)<small><code>.agents/skills/investigate</code></small></td><td>6</td></tr>
+<tr><td>can't tell why a number moved in the UI</td><td>grab a phone and try the app</td><td class="v" style="color:var(--mut);font-weight:500">built in</td><td class="p"><b class="br">Browser agent</b></td><td class="w">Built in (Antigravity Desktop)<small>Used when <code>app/</code> exists; skipped otherwise</small></td><td>2–6</td></tr>
+</tbody></table>
+<div class="foot">
+<div class="box"><h2>The rule for your own team</h2>Read, meet, ask, calculate, write down. Then connect them in the order you already work. Add a piece the first time the agent makes the mistake it fixes, not before.</div>
+<div class="box"><h2>How you know it worked</h2>Score every run in <b>scorecard.xlsx</b> against all 8 Board-Ready Harness Checks (4 Data Truth + 4 Governance/Harness), plotted against total tokens and human turns.</div>
+</div>
+</main></body></html>

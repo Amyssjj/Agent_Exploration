@@ -1,0 +1,6 @@
+date,platform,version,release_note
+2026-09-15,ios+android,4.0.3,Bug fixes for Apple Watch sync
+2026-10-06,web,web-2026.10,Faster workout history page
+2026-10-27,ios+android,4.2.0,New personalized Plans onboarding (goal quiz + account setup). Reminders moved to new scheduler. Android target SDK raised to 34. Staged rollout on Android over 14 days.
+2026-11-03,marketing,n/a,Autumn referral promo ended
+2026-11-26,calendar,n/a,US Thanksgiving

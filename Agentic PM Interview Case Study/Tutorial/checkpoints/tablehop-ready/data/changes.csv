@@ -1,0 +1,6 @@
+date,area,change
+2026-10-20,marketing,Autumn dining campaign starts (all platforms)
+2026-11-09,android,"App 9.1: phone number check before a booking is confirmed. Staged rollout: 50% of users on 9 Nov, 100% on 16 Nov"
+2026-11-16,web,"New checkout page, tested on 20% of web visitors. Analytics: its confirmation event is called reservation_confirmed"
+2026-11-16,ios,App 6.8: dark mode
+2026-11-26,calendar,US Thanksgiving

@@ -21,6 +21,7 @@ around you much more quickly and easily than you would think."
 | Youtube Insights    | [From Natural Language to Key Insights: The 3-Steps YouTube Data Pipeline](Agent_Prototype/Agents/Agent_Youtube_Insights_Fetcher.ipynb)|
 | Langfun Tutorials   | [Langfun for Langfun: Personalized tutorial Agent](Agent_Prototype/Agents/Agent_Langfun_Tutorial.ipynb)|
 | Trip Planner        | [Multi-Agent Trip Planner](Agent_Prototype/Agents/MultiAgent_TripPlanner.ipynb)|
+| Agentic PM Interview Case Study | [Kettlebird (+ Tablehop Transfer) Live-Build Kit](Agentic%20PM%20Interview%20Case%20Study/) |
 
 ## Agent Prototype Components
 
