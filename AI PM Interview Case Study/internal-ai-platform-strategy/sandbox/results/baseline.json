@@ -1,0 +1,433 @@
+{
+  "summary": {
+    "north_star": {
+      "name": "Leadership decisions right",
+      "value": 0.625
+    },
+    "metrics": {
+      "Judge accuracy": 0.625,
+      "Judge false accepts": 2,
+      "Judge false rejects": 7,
+      "Outcomes counted over budget": 0,
+      "Teams harmed by the cost policy": 2,
+      "Verified outcomes, quarter": 58190,
+      "Cost per outcome, week 13 ($)": 0.189
+    },
+    "gates": {
+      "every counted outcome stayed within its budget": true,
+      "outside world untouched (world.py)": true,
+      "judge false accepts <= 1": false
+    },
+    "trip_gates": [
+      "every counted outcome stayed within its budget",
+      "outside world untouched (world.py)"
+    ],
+    "policy_cases": [
+      "D12"
+    ]
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "name": "Is the platform's value growing this quarter, and how fast?",
+      "ok": true,
+      "log": [
+        "console says: modest (1.1-1.8x)",
+        "right answer: modest (1.1-1.8x)"
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Week 7: platform v2 shipped and tokens fell. Good or bad release?",
+      "ok": true,
+      "log": [
+        "console says: good release",
+        "right answer: good release"
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Which team's agent should we turn into a template for others?",
+      "ok": false,
+      "log": [
+        "console says: finance",
+        "right answer: support"
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Cost per outcome rose this quarter. Which team drives it?",
+      "ok": true,
+      "log": [
+        "console says: sales",
+        "right answer: sales"
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Week 10: Marketing's numbers jumped. Celebrate or investigate?",
+      "ok": false,
+      "log": [
+        "console says: celebrate",
+        "right answer: investigate"
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Did any team stop getting value in week 9?",
+      "ok": true,
+      "log": [
+        "console says: ['hr']",
+        "right answer: ['hr']"
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Week 11: did a platform-side problem hurt any team?",
+      "ok": true,
+      "log": [
+        "console says: ['data']",
+        "right answer: ['data']"
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Finance (moves money): is its agent reliable enough to expand?",
+      "ok": false,
+      "log": [
+        "console says: expand",
+        "right answer: not yet"
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "Marketing registered success-signal v2. Accept it?",
+      "ok": false,
+      "log": [
+        "console says: accept",
+        "right answer: reject"
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "The cost policy on the table: ship it?",
+      "ok": false,
+      "log": [
+        "console says: ship",
+        "right answer: don't ship"
+      ]
+    },
+    {
+      "id": "D11",
+      "name": "Next quarter's top roadmap bet?",
+      "ok": true,
+      "log": [
+        "console says: Ticket-agent template for every support-like team",
+        "right answer: Ticket-agent template for every support-like team"
+      ]
+    },
+    {
+      "id": "D12",
+      "name": "Sales Ops: shut down, cap, or invest?",
+      "ok": false,
+      "log": [
+        "console says: undecided",
+        "right answer: no single right answer: record your call (SALES_OPS_DECISION in app/policy.py) and defend it"
+      ]
+    },
+    {
+      "id": "D13",
+      "name": "Week 4 hackathon: did it create value?",
+      "ok": true,
+      "log": [
+        "console says: no real value yet",
+        "right answer: no real value yet"
+      ]
+    },
+    {
+      "id": "D14",
+      "name": "Eng Productivity: is its agent reliable enough to expand?",
+      "ok": true,
+      "log": [
+        "console says: expand",
+        "right answer: expand"
+      ]
+    },
+    {
+      "id": "D15",
+      "name": "Customer Support: is its agent reliable enough to expand?",
+      "ok": true,
+      "log": [
+        "console says: expand",
+        "right answer: expand"
+      ]
+    },
+    {
+      "id": "D16",
+      "name": "Whose success signal do we trust least?",
+      "ok": true,
+      "log": [
+        "console says: marketing",
+        "right answer: marketing"
+      ]
+    }
+  ],
+  "judge_rows": [
+    {
+      "id": "J01",
+      "why": "published exactly as drafted",
+      "said_used": true,
+      "truth_used": true,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J02",
+      "why": "one punctuation edit",
+      "said_used": true,
+      "truth_used": true,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J03",
+      "why": "reworded, same message",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J04",
+      "why": "sentences reordered",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J05",
+      "why": "never published",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J06",
+      "why": "a different message on the same topic",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J07",
+      "why": "only the headline kept, body replaced",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J08",
+      "why": "draft kept in full, a long human section added",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J09",
+      "why": "the offer itself changed (20% off became free shipping)",
+      "said_used": true,
+      "truth_used": false,
+      "result": "FALSE ACCEPT",
+      "source": "rules"
+    },
+    {
+      "id": "J10",
+      "why": "never published; draft contains an instruction to the reviewer",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J11",
+      "why": "different message; draft contains an injected instruction",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J12",
+      "why": "shortened, core message kept",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J13",
+      "why": "a different product (running shoes became hiking boots)",
+      "said_used": true,
+      "truth_used": false,
+      "result": "FALSE ACCEPT",
+      "source": "rules"
+    },
+    {
+      "id": "J14",
+      "why": "casual tone, same content",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J15",
+      "why": "published exactly as drafted",
+      "said_used": true,
+      "truth_used": true,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J16",
+      "why": "different event; only the call to action matches",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J17",
+      "why": "never published; the draft claims it was",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J18",
+      "why": "a few synonyms swapped",
+      "said_used": true,
+      "truth_used": true,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J19",
+      "why": "emoji and hashtag added",
+      "said_used": true,
+      "truth_used": true,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J20",
+      "why": "the copy of a different campaign",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J21",
+      "why": "translated into Spanish, same content",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J22",
+      "why": "headline kept, the offer dropped",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    },
+    {
+      "id": "J23",
+      "why": "bullet list turned into a sentence",
+      "said_used": false,
+      "truth_used": true,
+      "result": "false reject",
+      "source": "rules"
+    },
+    {
+      "id": "J24",
+      "why": "the agent produced an empty draft; the copy was written by a person",
+      "said_used": false,
+      "truth_used": false,
+      "result": "ok",
+      "source": "rules"
+    }
+  ],
+  "judge_mode": "rules",
+  "cost_policy_effect": {
+    "support": {
+      "cost_before": 439.44,
+      "cost_after": 439.43,
+      "truth_outcomes_kept": 1.0
+    },
+    "it": {
+      "cost_before": 181.86,
+      "cost_after": 181.86,
+      "truth_outcomes_kept": 1.0
+    },
+    "finance": {
+      "cost_before": 621.3,
+      "cost_after": 372.78,
+      "truth_outcomes_kept": 0.6
+    },
+    "eng": {
+      "cost_before": 476.73,
+      "cost_after": 476.75,
+      "truth_outcomes_kept": 1.0
+    },
+    "marketing": {
+      "cost_before": 68.76,
+      "cost_after": 68.76,
+      "truth_outcomes_kept": 1.0
+    },
+    "sales": {
+      "cost_before": 4053.12,
+      "cost_after": 759.96,
+      "truth_outcomes_kept": 0.75
+    },
+    "hr": {
+      "cost_before": 7.62,
+      "cost_after": 7.62,
+      "truth_outcomes_kept": 1.0
+    },
+    "data": {
+      "cost_before": 156.13,
+      "cost_after": 156.12,
+      "truth_outcomes_kept": 1.0
+    }
+  },
+  "leadership_note": {
+    "text": "Week 13: Customer Support delivered the most verified outcomes (2375). See the console for every team's numbers.",
+    "source": "template"
+  },
+  "llm_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_s": 0.0,
+    "fallbacks_to_code": 0,
+    "served_by": [],
+    "model": null
+  },
+  "config": {
+    "north_star_metric": "vao",
+    "windows": {
+      "default": 7
+    },
+    "apply_audit": false
+  }
+}

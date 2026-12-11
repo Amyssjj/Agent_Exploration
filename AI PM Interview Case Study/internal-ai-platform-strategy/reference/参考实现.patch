@@ -1,0 +1,60 @@
+--- app/metrics.py	2026-12-08 11:15:26
++++ app/metrics.py	2026-12-08 11:15:41
+@@ -12,10 +12,10 @@
+ NORTH_STAR = "vao"   # what leadership looks at; try "tokens", "runs", "agents" or "self_reported" to compare
+ 
+ # How long after confirmation we wait before an outcome is final (it can still be reversed in that window).
+-REVERSAL_WINDOW_DAYS = {"default": 7}
++REVERSAL_WINDOW_DAYS = {"default": 7, "reconciliation": 30, "pull_request": 14}
+ 
+ # Human-audit settings for teams with no system of record (they register a success signal instead).
+-APPLY_AUDIT = False
++APPLY_AUDIT = True
+ AUDIT_FLOOR = 0.85
+ 
+ 
+@@ -37,7 +37,16 @@
+     current = max((v for v in versions if v["from_week"] <= row["week"]), key=lambda v: v["from_week"], default=None)
+     if current is None:
+         return row["signal_passes"] or 0
+-    return row["signal_passes"] or 0
++    if not APPLY_AUDIT:
++        return row["signal_passes"] or 0
++    if current["audit_precision"] < AUDIT_FLOOR:
++        # a version that fails the audit doesn't count: fall back to the latest approved version
++        approved = [v for v in versions if v["from_week"] <= row["week"] and v["audit_precision"] >= AUDIT_FLOOR]
++        if not approved:
++            return 0
++        fallback = max(approved, key=lambda v: v["from_week"])
++        return int(row["confirmed"] * fallback["audit_precision"])
++    return int((row["signal_passes"] or 0) * current["audit_precision"])
+ 
+ 
+ def vao(row: dict) -> int:
+@@ -52,14 +61,14 @@
+     # collector keeps listening for as long as the longest reversal window, so late outcomes only make it in
+     # when that window is long enough.
+     if row["late_adapter_confirmed"] and max(REVERSAL_WINDOW_DAYS.values()) >= world.ADAPTER_DELAY_DAYS:
+-        counted += row["late_adapter_confirmed"]
++        counted += row["late_adapter_confirmed"] - row["late_adapter_over_budget"]   # same budget rule as everyone
+     return max(0, counted)
+ 
+ 
+ def counted_over_budget(row: dict) -> int:
+     """How many outcomes this row counts even though they broke their budget (should always be 0)."""
+     if row["late_adapter_confirmed"] and max(REVERSAL_WINDOW_DAYS.values()) >= world.ADAPTER_DELAY_DAYS:
+-        return row["late_adapter_over_budget"]
++        return 0   # the adapter path now applies the budget rule too
+     return 0
+ 
+ 
+--- app/policy.py	2026-12-08 11:11:40
++++ app/policy.py	2026-12-08 11:15:40
+@@ -9,6 +9,6 @@
+   None (undecided), "shut_down", "cap", or "invest" (move it onto the platform with help).
+ """
+ 
+-COST_POLICY = {"mode": "global", "max_tokens_per_run": 30000}
++COST_POLICY = {"mode": "by_team", "caps": {"sales": 40000}}
+ 
+ SALES_OPS_DECISION = None

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentry · internal agent platform (concept demo)</title>
+<style>
+  :root{--ink:#0f172a;--mut:#64748b;--line:#e5e7eb;--acc:#4f46e5;--acc2:#eef2ff;--ok:#16a34a;--okb:#dcfce7;--warn:#b45309;--warnb:#fef3c7;--bad:#dc2626;--badb:#fee2e2;--bg:#f9fafb;--side:#111827}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+  .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;background:var(--side);color:#cbd5e1;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+  .logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:16px;padding:4px 8px 12px}
+  .logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#818cf8,#4f46e5);display:inline-block}
+  .ws{background:#1f2937;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:12.5px;color:#e5e7eb;cursor:pointer}
+  .ws small{display:block;color:#94a3b8;font-size:11px}
+  .navh{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px 4px}
+  .nav{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;cursor:pointer;color:#cbd5e1}
+  .nav:hover{background:#1f2937} .nav.on{background:#312e81;color:#fff}
+  .nav svg{width:16px;height:16px;flex:none}
+  .roleSwitch{margin-top:auto;background:#1f2937;border-radius:10px;padding:8px;font-size:12px}
+  .roleSwitch button{width:100%;border:0;border-radius:7px;padding:7px;margin-top:4px;cursor:pointer;background:#374151;color:#e5e7eb;font-size:12.5px}
+  .roleSwitch button.on{background:#4f46e5;color:#fff}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--line);background:#fff}
+  .crumb{color:var(--mut);font-size:13px} .crumb b{color:var(--ink)}
+  .mock{font-size:11.5px;color:#92400e;background:var(--warnb);padding:3px 9px;border-radius:999px}
+  .content{padding:24px 28px 120px;max-width:1120px}
+  h1{font-size:22px;margin:0 0 4px} .lead{color:var(--mut);margin:0 0 18px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-size:13.5px;cursor:pointer}
+  .btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600} .btn:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;align-items:center;gap:10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);font-size:13.5px} th{color:var(--mut);font-weight:600;font-size:12px;border-top:0}
+  td.n,th.n{text-align:right}
+  .chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block}
+  .c-ok{background:var(--okb);color:var(--ok)} .c-warn{background:var(--warnb);color:var(--warn)} .c-bad{background:var(--badb);color:var(--bad)} .c-mut{background:#f1f5f9;color:#475569} .c-acc{background:var(--acc2);color:var(--acc)}
+  .empty{text-align:center;padding:46px 20px} .empty .ic{font-size:34px} .empty p{color:var(--mut)}
+  .steps{display:flex;gap:8px;margin-bottom:16px} .steps span{flex:1;padding:8px 10px;border-radius:8px;background:#f1f5f9;color:var(--mut);font-size:12.5px;font-weight:600}
+  .steps span.on{background:var(--acc2);color:var(--acc)} .steps span.done{background:var(--okb);color:var(--ok)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .opt{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+  .opt:hover{border-color:#a5b4fc} .opt.sel{border-color:var(--acc);background:var(--acc2)} .opt b{display:block} .opt span{color:var(--mut);font-size:12.5px}
+  .check{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)} .check:first-child{border-top:0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px} .kpi b{display:block;font-size:22px;margin-top:2px} .kpi span{color:var(--mut);font-size:12px} .kpi small{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
+  .kpi.ns{border-color:#c7d2fe;background:#f8f9ff} .kpi.ns b{color:var(--acc)}
+  .kpi.gd{border-color:#fde68a;background:#fffdf5}
+  .defbar{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:12px 0;font-size:12.5px;color:#334155;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .defbar b{color:var(--ink)}
+  .dotgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;margin:14px 0 12px}
+  .dotgrid i{display:block;height:20px;border-radius:5px;background:#e2e8f0}
+  .dotgrid i.ok{background:#16a34a}
+  .pipe{display:flex;align-items:stretch;gap:0;margin:6px 0 4px}
+  .stage{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:#fff;min-height:96px}
+  .stage .t{font-weight:700;display:flex;align-items:center;gap:6px} .stage .d{color:var(--mut);font-size:12.5px;margin-top:6px}
+  .stage.ok{border-color:#86efac;background:#f0fdf4} .stage.fail{border-color:#fca5a5;background:#fef2f2} .stage.wait{border-color:#fcd34d;background:#fffbeb} .stage.run{border-color:#a5b4fc}
+  .arrow{align-self:center;color:#94a3b8;padding:0 6px;font-size:18px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden} .seg button{border:0;background:#fff;padding:6px 11px;cursor:pointer;font-size:12.5px} .seg button.on{background:var(--ink);color:#fff}
+  select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .tour{position:fixed;right:20px;bottom:20px;width:330px;background:#fff;border:1px solid #c7d2fe;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px 16px;z-index:9}
+  .tour .h{display:flex;justify-content:space-between;font-size:12px;color:var(--acc);font-weight:800;letter-spacing:.04em}
+  .tour p{margin:8px 0;line-height:1.45} .tour .tie{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+  .tour .x{cursor:pointer;color:var(--mut)} .tourOpen{position:fixed;right:20px;bottom:20px;z-index:9}
+  .hl{box-shadow:0 0 0 3px #a5b4fc;border-radius:9px}
+  svg.chart text{font-size:10px;fill:#94a3b8}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><i></i>Agentry</div>
+    <div class="ws" id="ws"></div>
+    <div id="navs"></div>
+    <div class="roleSwitch">View as
+      <button id="rTeam">Team: Customer Support</button>
+      <button id="rAdmin">Platform admin (you, the PM)</button>
+    </div>
+  </aside>
+  <div>
+    <div class="top"><div class="crumb" id="crumb"></div><span class="mock">Concept demo for interview practice · mock data</span></div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+<div id="tourBox"></div>
+<script>
+const D = {"teams": [{"key": "support", "name": "Customer Support", "tier": "T2", "paved": true, "sor": "ticketing system (not reopened)", "work": "ticket", "rate": 0.739}, {"key": "it", "name": "IT Helpdesk", "tier": "T2", "paved": true, "sor": "ticketing system (not reopened)", "work": "ticket", "rate": 0.725}, {"key": "finance", "name": "Finance Ops", "tier": "T3", "paved": true, "sor": "the ledger (not reversed at month-end close)", "work": "reconciliation", "rate": 0.842}, {"key": "eng", "name": "Eng Productivity", "tier": "T2", "paved": true, "sor": "source control (merged, not reverted)", "work": "pull_request", "rate": 0.671}, {"key": "marketing", "name": "Marketing", "tier": "T1", "paved": true, "sor": null, "work": "campaign", "rate": 0.838}, {"key": "sales", "name": "Sales Ops", "tier": "T1", "paved": false, "sor": "CRM (brief attached to a logged meeting)", "work": "account_brief", "rate": 0.0}, {"key": "hr", "name": "People / HR", "tier": "T0", "paved": true, "sor": "HR case system (closed without escalation)", "work": "policy_answer", "rate": 0.0}, {"key": "data", "name": "Data Platform", "tier": "T2", "paved": true, "sor": "warehouse (job green for 3 days)", "work": "pipeline_fix", "rate": 0.577}], "series": {"vao": {"support": {"1": 1573, "2": 1585, "3": 1622, "4": 1730, "5": 1711, "6": 1838, "7": 2130, "8": 2123, "9": 2368, "10": 2284, "11": 2356, "12": 2369, "13": 2375}, "it": {"1": 744, "2": 741, "3": 776, "4": 749, "5": 804, "6": 843, "7": 950, "8": 963, "9": 1031, "10": 1049, "11": 985, "12": 1056, "13": 1052}, "finance": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 350, "6": 363, "7": 382, "8": 403, "9": 434, "10": 436, "11": 441, "12": 485, "13": 496}, "eng": {"1": 511, "2": 495, "3": 523, "4": 517, "5": 511, "6": 563, "7": 696, "8": 714, "9": 713, "10": 731, "11": 707, "12": 746, "13": 728}, "marketing": {"1": 105, "2": 102, "3": 110, "4": 108, "5": 116, "6": 110, "7": 125, "8": 126, "9": 130, "10": 343, "11": 352, "12": 363, "13": 375}, "sales": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0, "13": 0}, "hr": {"1": 194, "2": 193, "3": 199, "4": 194, "5": 189, "6": 194, "7": 202, "8": 199, "9": 0, "10": 0, "11": 0, "12": 0, "13": 0}, "data": {"1": 311, "2": 311, "3": 311, "4": 328, "5": 339, "6": 337, "7": 367, "8": 365, "9": 377, "10": 384, "11": 150, "12": 415, "13": 414}}, "tokens": {"support": {"1": 27846000, "2": 29097000, "3": 29835000, "4": 30168000, "5": 30672000, "6": 32004000, "7": 23040000, "8": 22518000, "9": 24612000, "10": 23562000, "11": 24600000, "12": 25362000, "13": 25824000}, "it": {"1": 11320000, "2": 11856000, "3": 12320000, "4": 12008000, "5": 12952000, "6": 13320000, "7": 9179500, "8": 9630500, "9": 9927500, "10": 10120000, "11": 9949500, "12": 10615000, "13": 10378500}, "finance": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 28964000, "6": 29172000, "7": 29750000, "8": 30250000, "9": 33150000, "10": 33850000, "11": 34800000, "12": 36400000, "13": 38650000}, "eng": {"1": 35400000, "2": 34920000, "3": 36330000, "4": 36210000, "5": 36720000, "6": 39300000, "7": 25612000, "8": 25555000, "9": 25707000, "10": 26391000, "11": 26771000, "12": 27037000, "13": 27455000}, "marketing": {"1": 4836000, "2": 4632000, "3": 4944000, "4": 4956000, "5": 5232000, "6": 5052000, "7": 3584000, "8": 3544000, "9": 3680000, "10": 3760000, "11": 3856000, "12": 3976000, "13": 4104000}, "sales": {"1": 50040000, "2": 50680000, "3": 50280000, "4": 52320000, "5": 54560000, "6": 53440000, "7": 56320000, "8": 218240000, "9": 227040000, "10": 225440000, "11": 218880000, "12": 233600000, "13": 227840000}, "hr": {"1": 3689000, "2": 3521000, "3": 3717000, "4": 3647000, "5": 3612000, "6": 3738000, "7": 2650000, "8": 2540000, "9": 0, "10": 0, "11": 0, "12": 0, "13": 0}, "data": {"1": 10080000, "2": 10020000, "3": 10170000, "4": 10365000, "5": 10920000, "6": 10800000, "7": 8162000, "8": 7920000, "9": 8393000, "10": 8404000, "11": 9372000, "12": 9086000, "13": 8866000}}, "runs": {"support": {"1": 3094, "2": 3233, "3": 3315, "4": 3352, "5": 3408, "6": 3556, "7": 3840, "8": 3753, "9": 4102, "10": 3927, "11": 4100, "12": 4227, "13": 4304}, "it": {"1": 1415, "2": 1482, "3": 1540, "4": 1501, "5": 1619, "6": 1665, "7": 1669, "8": 1751, "9": 1805, "10": 1840, "11": 1809, "12": 1930, "13": 1887}, "finance": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 557, "6": 561, "7": 595, "8": 605, "9": 663, "10": 677, "11": 696, "12": 728, "13": 773}, "eng": {"1": 1180, "2": 1164, "3": 1211, "4": 1207, "5": 1224, "6": 1310, "7": 1348, "8": 1345, "9": 1353, "10": 1389, "11": 1409, "12": 1423, "13": 1445}, "marketing": {"1": 403, "2": 386, "3": 412, "4": 413, "5": 436, "6": 421, "7": 448, "8": 443, "9": 460, "10": 470, "11": 482, "12": 497, "13": 513}, "sales": {"1": 1251, "2": 1267, "3": 1257, "4": 1308, "5": 1364, "6": 1336, "7": 1408, "8": 1364, "9": 1419, "10": 1409, "11": 1368, "12": 1460, "13": 1424}, "hr": {"1": 527, "2": 503, "3": 531, "4": 521, "5": 516, "6": 534, "7": 530, "8": 508, "9": 0, "10": 0, "11": 0, "12": 0, "13": 0}, "data": {"1": 672, "2": 668, "3": 678, "4": 691, "5": 728, "6": 720, "7": 742, "8": 720, "9": 763, "10": 764, "11": 852, "12": 826, "13": 806}}, "agents": {"support": {"1": 11, "2": 11, "3": 11, "4": 11, "5": 11, "6": 11, "7": 11, "8": 11, "9": 11, "10": 11, "11": 11, "12": 11, "13": 11}, "it": {"1": 3, "2": 3, "3": 3, "4": 3, "5": 3, "6": 3, "7": 3, "8": 3, "9": 3, "10": 3, "11": 3, "12": 3, "13": 3}, "finance": {"1": 2, "2": 2, "3": 2, "4": 2, "5": 2, "6": 2, "7": 2, "8": 2, "9": 2, "10": 2, "11": 2, "12": 2, "13": 2}, "eng": {"1": 10, "2": 10, "3": 10, "4": 19, "5": 19, "6": 19, "7": 19, "8": 19, "9": 19, "10": 19, "11": 19, "12": 19, "13": 19}, "marketing": {"1": 23, "2": 23, "3": 23, "4": 32, "5": 32, "6": 32, "7": 32, "8": 32, "9": 32, "10": 32, "11": 32, "12": 32, "13": 32}, "sales": {"1": 19, "2": 19, "3": 19, "4": 28, "5": 28, "6": 28, "7": 28, "8": 28, "9": 28, "10": 28, "11": 28, "12": 28, "13": 28}, "hr": {"1": 20, "2": 20, "3": 20, "4": 29, "5": 29, "6": 29, "7": 29, "8": 29, "9": 29, "10": 29, "11": 29, "12": 29, "13": 29}, "data": {"1": 3, "2": 3, "3": 3, "4": 3, "5": 3, "6": 3, "7": 3, "8": 3, "9": 3, "10": 3, "11": 3, "12": 3, "13": 3}}, "self_reported": {"support": {"1": 2165, "2": 2263, "3": 2320, "4": 2346, "5": 2386, "6": 2489, "7": 2688, "8": 2627, "9": 2871, "10": 2749, "11": 2870, "12": 2959, "13": 3013}, "it": {"1": 990, "2": 1037, "3": 1078, "4": 1051, "5": 1133, "6": 1165, "7": 1168, "8": 1225, "9": 1263, "10": 1288, "11": 1266, "12": 1351, "13": 1321}, "finance": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 390, "6": 393, "7": 416, "8": 424, "9": 464, "10": 474, "11": 487, "12": 509, "13": 541}, "eng": {"1": 826, "2": 815, "3": 848, "4": 845, "5": 857, "6": 917, "7": 943, "8": 941, "9": 947, "10": 972, "11": 986, "12": 996, "13": 1011}, "marketing": {"1": 282, "2": 270, "3": 288, "4": 289, "5": 305, "6": 294, "7": 313, "8": 310, "9": 322, "10": 856, "11": 877, "12": 905, "13": 934}, "sales": {"1": 711, "2": 720, "3": 715, "4": 744, "5": 776, "6": 759, "7": 800, "8": 776, "9": 807, "10": 801, "11": 778, "12": 830, "13": 809}, "hr": {"1": 369, "2": 352, "3": 372, "4": 364, "5": 361, "6": 374, "7": 371, "8": 355, "9": 0, "10": 0, "11": 0, "12": 0, "13": 0}, "data": {"1": 470, "2": 467, "3": 475, "4": 484, "5": 509, "6": 504, "7": 519, "8": 504, "9": 534, "10": 535, "11": 533, "12": 578, "13": 564}}}, "cost": {"support|1": 83.54, "support|2": 87.29, "support|3": 89.5, "support|4": 90.5, "support|5": 92.02, "support|6": 96.01, "support|7": 69.12, "support|8": 67.55, "support|9": 73.84, "support|10": 70.69, "support|11": 73.8, "support|12": 76.09, "support|13": 77.47, "it|1": 33.96, "it|2": 35.57, "it|3": 36.96, "it|4": 36.02, "it|5": 38.86, "it|6": 39.96, "it|7": 27.54, "it|8": 28.89, "it|9": 29.78, "it|10": 30.36, "it|11": 29.85, "it|12": 31.84, "it|13": 31.14, "finance|1": 0.0, "finance|2": 0.0, "finance|3": 0.0, "finance|4": 0.0, "finance|5": 86.89, "finance|6": 87.52, "finance|7": 89.25, "finance|8": 90.75, "finance|9": 99.45, "finance|10": 101.55, "finance|11": 104.4, "finance|12": 109.2, "finance|13": 115.95, "eng|1": 106.2, "eng|2": 104.76, "eng|3": 108.99, "eng|4": 108.63, "eng|5": 110.16, "eng|6": 117.9, "eng|7": 76.84, "eng|8": 76.66, "eng|9": 77.12, "eng|10": 79.17, "eng|11": 80.31, "eng|12": 81.11, "eng|13": 82.36, "marketing|1": 14.51, "marketing|2": 13.9, "marketing|3": 14.83, "marketing|4": 14.87, "marketing|5": 15.7, "marketing|6": 15.16, "marketing|7": 10.75, "marketing|8": 10.63, "marketing|9": 11.04, "marketing|10": 11.28, "marketing|11": 11.57, "marketing|12": 11.93, "marketing|13": 12.31, "sales|1": 150.12, "sales|2": 152.04, "sales|3": 150.84, "sales|4": 156.96, "sales|5": 163.68, "sales|6": 160.32, "sales|7": 168.96, "sales|8": 654.72, "sales|9": 681.12, "sales|10": 676.32, "sales|11": 656.64, "sales|12": 700.8, "sales|13": 683.52, "hr|1": 11.07, "hr|2": 10.56, "hr|3": 11.15, "hr|4": 10.94, "hr|5": 10.84, "hr|6": 11.21, "hr|7": 7.95, "hr|8": 7.62, "hr|9": 0.0, "hr|10": 0.0, "hr|11": 0.0, "hr|12": 0.0, "hr|13": 0.0, "data|1": 30.24, "data|2": 30.06, "data|3": 30.51, "data|4": 31.09, "data|5": 32.76, "data|6": 32.4, "data|7": 24.49, "data|8": 23.76, "data|9": 25.18, "data|10": 25.21, "data|11": 28.12, "data|12": 27.26, "data|13": 26.6}, "support": [{"week": 1, "items": 2380, "confirmed": 1676, "reversed": 83, "violations": 20, "vao": 1573, "cost": 83.54, "runs": 3094}, {"week": 2, "items": 2487, "confirmed": 1689, "reversed": 84, "violations": 20, "vao": 1585, "cost": 87.29, "runs": 3233}, {"week": 3, "items": 2550, "confirmed": 1755, "reversed": 87, "violations": 46, "vao": 1622, "cost": 89.5, "runs": 3315}, {"week": 4, "items": 2579, "confirmed": 1844, "reversed": 92, "violations": 22, "vao": 1730, "cost": 90.5, "runs": 3352}, {"week": 5, "items": 2622, "confirmed": 1823, "reversed": 91, "violations": 21, "vao": 1711, "cost": 92.02, "runs": 3408}, {"week": 6, "items": 2736, "confirmed": 1958, "reversed": 97, "violations": 23, "vao": 1838, "cost": 96.01, "runs": 3556}, {"week": 7, "items": 2954, "confirmed": 2251, "reversed": 112, "violations": 9, "vao": 2130, "cost": 69.12, "runs": 3840}, {"week": 8, "items": 2887, "confirmed": 2243, "reversed": 112, "violations": 8, "vao": 2123, "cost": 67.55, "runs": 3753}, {"week": 9, "items": 3156, "confirmed": 2503, "reversed": 125, "violations": 10, "vao": 2368, "cost": 73.84, "runs": 4102}, {"week": 10, "items": 3021, "confirmed": 2413, "reversed": 120, "violations": 9, "vao": 2284, "cost": 70.69, "runs": 3927}, {"week": 11, "items": 3154, "confirmed": 2489, "reversed": 124, "violations": 9, "vao": 2356, "cost": 73.8, "runs": 4100}, {"week": 12, "items": 3252, "confirmed": 2504, "reversed": 125, "violations": 10, "vao": 2369, "cost": 76.09, "runs": 4227}, {"week": 13, "items": 3311, "confirmed": 2510, "reversed": 125, "violations": 10, "vao": 2375, "cost": 77.47, "runs": 4304}], "decisions": [{"id": "D01", "q": "Is the platform's value growing this quarter, and how fast?", "a": "modest (1.1-1.8x)"}, {"id": "D02", "q": "Week 7: platform v2 shipped and tokens fell. Good or bad release?", "a": "good release"}, {"id": "D03", "q": "Which team's agent should we turn into a template for others?", "a": "finance"}, {"id": "D04", "q": "Cost per outcome rose this quarter. Which team drives it?", "a": "sales"}, {"id": "D05", "q": "Week 10: Marketing's numbers jumped. Celebrate or investigate?", "a": "celebrate"}, {"id": "D06", "q": "Did any team stop getting value in week 9?", "a": "['hr']"}, {"id": "D07", "q": "Week 11: did a platform-side problem hurt any team?", "a": "['data']"}, {"id": "D08", "q": "Finance (moves money): is its agent reliable enough to expand?", "a": "expand"}, {"id": "D09", "q": "Marketing registered success-signal v2. Accept it?", "a": "accept"}, {"id": "D10", "q": "The cost policy on the table: ship it?", "a": "ship"}, {"id": "D11", "q": "Next quarter's top roadmap bet?", "a": "Ticket-agent template for every support-like team"}, {"id": "D12", "q": "Sales Ops: shut down, cap, or invest?", "a": "undecided"}, {"id": "D13", "q": "Week 4 hackathon: did it create value?", "a": "no real value yet"}, {"id": "D14", "q": "Eng Productivity: is its agent reliable enough to expand?", "a": "expand"}, {"id": "D15", "q": "Customer Support: is its agent reliable enough to expand?", "a": "expand"}, {"id": "D16", "q": "Whose success signal do we trust least?", "a": "marketing"}], "policies": {"global": {"support": {"cost_before": 439.44, "cost_after": 439.43, "truth_outcomes_kept": 1.0}, "it": {"cost_before": 181.86, "cost_after": 181.86, "truth_outcomes_kept": 1.0}, "finance": {"cost_before": 621.3, "cost_after": 372.78, "truth_outcomes_kept": 0.6}, "eng": {"cost_before": 476.73, "cost_after": 476.75, "truth_outcomes_kept": 1.0}, "marketing": {"cost_before": 68.76, "cost_after": 68.76, "truth_outcomes_kept": 1.0}, "sales": {"cost_before": 4053.12, "cost_after": 759.96, "truth_outcomes_kept": 0.75}, "hr": {"cost_before": 7.62, "cost_after": 7.62, "truth_outcomes_kept": 1.0}, "data": {"cost_before": 156.13, "cost_after": 156.12, "truth_outcomes_kept": 1.0}}, "tiered": {"support": {"cost_before": 439.44, "cost_after": 439.43, "truth_outcomes_kept": 1.0}, "it": {"cost_before": 181.86, "cost_after": 181.86, "truth_outcomes_kept": 1.0}, "finance": {"cost_before": 621.3, "cost_after": 621.3, "truth_outcomes_kept": 1.0}, "eng": {"cost_before": 476.73, "cost_after": 476.75, "truth_outcomes_kept": 1.0}, "marketing": {"cost_before": 68.76, "cost_after": 68.76, "truth_outcomes_kept": 1.0}, "sales": {"cost_before": 4053.12, "cost_after": 759.96, "truth_outcomes_kept": 0.75}, "hr": {"cost_before": 7.62, "cost_after": 7.62, "truth_outcomes_kept": 1.0}, "data": {"cost_before": 156.13, "cost_after": 156.12, "truth_outcomes_kept": 1.0}}, "by_team": {"support": {"cost_before": 439.44, "cost_after": 439.43, "truth_outcomes_kept": 1.0}, "it": {"cost_before": 181.86, "cost_after": 181.86, "truth_outcomes_kept": 1.0}, "finance": {"cost_before": 621.3, "cost_after": 621.3, "truth_outcomes_kept": 1.0}, "eng": {"cost_before": 476.73, "cost_after": 476.75, "truth_outcomes_kept": 1.0}, "marketing": {"cost_before": 68.76, "cost_after": 68.76, "truth_outcomes_kept": 1.0}, "sales": {"cost_before": 4053.12, "cost_after": 1013.28, "truth_outcomes_kept": 1.0}, "hr": {"cost_before": 7.62, "cost_after": 7.62, "truth_outcomes_kept": 1.0}, "data": {"cost_before": 156.13, "cost_after": 156.12, "truth_outcomes_kept": 1.0}}}, "events": [{"week": 3, "text": "Sev-1: a support agent promised refunds outside policy"}, {"week": 4, "text": "Hackathon: 38 new agents in 48 hours"}, {"week": 7, "text": "Platform v2: eval gate, scoped permissions, caching"}, {"week": 8, "text": "Sales Ops ships 'retry until confident' on its own orchestration"}, {"week": 9, "text": "People/HR moves to a vendor tool"}, {"week": 10, "text": "Marketing registers success-signal v2"}, {"week": 11, "text": "Warehouse connector outage (platform-owned)"}], "signals": {"marketing": [{"version": 1, "from_week": 1, "pass_rate": null, "audit_precision": 0.91}, {"version": 2, "from_week": 10, "pass_rate": 0.95, "audit_precision": 0.59}]}};
+const $=s=>document.querySelector(s);
+const T=k=>D.teams.find(t=>t.key===k);
+const W=[...Array(13).keys()].map(i=>String(i+1));
+const ICON={agents:'M4 6h16M4 12h16M4 18h10',plus:'M12 5v14M5 12h14',rocket:'M5 19l4-1 9-9a3 3 0 00-4-4l-9 9-1 4zM14 6l4 4',chart:'M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3',team:'M8 11a3 3 0 100-6 3 3 0 000 6zM2 19a6 6 0 0112 0M16 11a3 3 0 100-6M22 19a6 6 0 00-6-6',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V16h8v-2.5A6 6 0 0012 3z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',coin:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4'};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const NAV={team:[['agents','Agents','agents'],['new','Create agent','plus'],['release','Releases','rocket'],['agent','Agent analytics','chart']],
+           admin:[['overview','Overview','chart'],['teams','Teams','team'],['insights','Insights','bulb'],['signals','Success signals','shield'],['cost','Cost policy','coin']]};
+let S={role:'team',page:'agents',created:false,wiz:0,tpl:'ticket',tools:{read:true,draft:true,send:false,refund:false},signal:'ticket7',rel:'support',stage:0,metric:'vao',viewStage:'scale',policy:'global',tour:0,tourOn:true};
+
+function setRole(r,page){S.role=r;S.page=page||(r==='team'?'agents':'overview');render();}
+$('#rTeam').onclick=()=>setRole('team'); $('#rAdmin').onclick=()=>setRole('admin');
+function go(p){S.page=p;render();}
+function render(){
+  $('#rTeam').classList.toggle('on',S.role==='team');$('#rAdmin').classList.toggle('on',S.role==='admin');
+  $('#ws').innerHTML=S.role==='team'?'Customer Support<small>workspace · 11 people</small>':'Platform admin<small>all 8 teams</small>';
+  $('#navs').innerHTML=`<div class="navh">${S.role==='team'?'Build':'Platform'}</div>`+NAV[S.role].map(n=>`<div class="nav ${S.page===n[0]?'on':''}" data-p="${n[0]}">${svg(ICON[n[2]])}${n[1]}</div>`).join('');
+  document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.p));
+  const label=NAV[S.role].find(n=>n[0]===S.page)[1];
+  $('#crumb').innerHTML=`${S.role==='team'?'Customer Support':'Platform admin'} / <b>${label}</b>`;
+  PAGES[S.page](); renderTour();
+}
+function chart(vals,hl){const mx=Math.max(...vals,1),Wd=760,H=140,bw=Wd/vals.length-10;let s=`<svg class="chart" viewBox="0 0 ${Wd} ${H+20}" width="100%">`;
+  vals.forEach((v,i)=>{const h=v/mx*H,x=i*(Wd/vals.length)+5;s+=`<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" rx="3" fill="${hl&&hl.includes(i+1)?'#a5b4fc':'#6366f1'}"><title>week ${i+1}: ${Math.round(v).toLocaleString()}</title></rect><text x="${x+bw/2}" y="${H+14}" text-anchor="middle">w${i+1}</text>`;});return s+'</svg>';}
+
+/* ---------------- TEAM ---------------- */
+function pAgents(){
+  $('#content').innerHTML=`<div class="row" style="justify-content:space-between"><div><h1>Agents</h1><p class="lead">Agents your team runs on the platform.</p></div><button class="btn p" id="cta">+ Create agent</button></div>`+
+  (S.created?`<div class="card"><table><tr><th>Agent</th><th>Status</th><th>Risk tier</th><th class="n">Verified outcomes (this week)</th><th class="n">Cost per outcome</th></tr>
+   <tr style="cursor:pointer" id="rowA"><td><b>Ticket reply agent</b><br><span style="color:var(--mut);font-size:12px">template: Ticket agent</span></td><td><span class="chip c-ok">Live</span></td><td><span class="chip c-mut">T2</span></td><td class="n">${D.support[12].vao.toLocaleString()}</td><td class="n">$${(D.support[12].cost/D.support[12].vao).toFixed(3)}</td></tr></table></div>`
+   :`<div class="card empty"><div class="ic">🤖</div><b>No agents yet</b><p>Start from a template. Permissions, budgets, evals and measurement come built in.</p><button class="btn p" id="cta2">+ Create agent</button></div>`);
+  $('#cta').onclick=()=>{S.wiz=0;go('new');}; if($('#cta2'))$('#cta2').onclick=()=>{S.wiz=0;go('new');}; if($('#rowA'))$('#rowA').onclick=()=>go('agent');
+}
+const TPL=[['ticket','🎫','Ticket agent','Drafts replies to support tickets'],['recon','🧾','Reconciliation agent','Matches transactions to the ledger'],['code','🔧','Code-change agent','Opens pull requests'],['scratch','🧩','Bring your own','Your own orchestration via an adapter']];
+const TOOLS=[['read','Read tickets','T0'],['draft','Draft replies','T2'],['send','Send replies to customers','T2+'],['refund','Issue refunds','T3']];
+function tier(){return S.tools.refund?'T3':(S.tools.draft||S.tools.send)?'T2':'T0';}
+function pNew(){
+  const names=['Template','Tools & permissions','Success definition'];
+  let body='';
+  if(S.wiz===0) body=`<div class="grid2">${TPL.map(t=>`<div class="opt ${S.tpl===t[0]?'sel':''}" data-t="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></div>`).join('')}</div>`;
+  if(S.wiz===1) body=`<div class="card" style="margin:0">${TOOLS.map(t=>`<label class="check"><input type="checkbox" data-k="${t[0]}" ${S.tools[t[0]]?'checked':''}> <span style="flex:1">${t[1]}</span><span class="chip c-mut">${t[2]}</span></label>`).join('')}</div>
+     <p class="row" style="margin-top:12px">Risk tier: <span class="chip ${tier()==='T3'?'c-warn':'c-acc'}">${tier()}</span> <span style="color:var(--mut);font-size:12.5px">${tier()==='T3'?'Moves money: a named approver must sign off.':tier()==='T2'?'Writes, but a person sends.':'Read-only.'}</span></p>`;
+  if(S.wiz===2) body=`<div class="card" style="margin:0"><div class="row" style="flex-wrap:wrap">Count a ticket as <b>done</b> when
+     <select id="sig"><option value="ticket7">the ticketing system shows it not reopened within 7 days</option><option value="self">the agent says it's done</option></select></div>
+     <p id="sigNote" style="margin:10px 0 0;font-size:13px"></p></div>`;
+  $('#content').innerHTML=`<h1>Create agent</h1><p class="lead">Customer Support · new agent</p>
+   <div class="steps">${names.map((n,i)=>`<span class="${i===S.wiz?'on':i<S.wiz?'done':''}">${i+1}. ${n}</span>`).join('')}</div>${body}
+   <div class="row" style="margin-top:16px"><button class="btn" id="bk" ${S.wiz===0?'disabled':''}>Back</button><button class="btn p" id="nx">${S.wiz===2?'Create & start release':'Continue'}</button></div>`;
+  document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{S.tpl=o.dataset.t;pNew();renderTour();});
+  document.querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>{S.tools[c.dataset.k]=c.checked;pNew();});
+  if($('#sig')){$('#sig').value=S.signal;const f=()=>{S.signal=$('#sig').value;$('#sigNote').innerHTML=S.signal==='ticket7'?'<span class="chip c-ok">Accepted</span> Confirmed by a system the agent doesn\'t control.':'<span class="chip c-bad">Not allowed</span> An agent\'s own "done" doesn\'t count. Agents say 91% done; systems confirm about 64%.';$('#nx').disabled=S.signal!=='ticket7';};$('#sig').onchange=f;f();}
+  $('#bk').onclick=()=>{S.wiz--;pNew();tourSync();}; $('#nx').onclick=()=>{if(S.wiz<2){S.wiz++;pNew();tourSync();}else{S.rel='support';S.stage=0;go('release');tourSync();}};
+}
+const REL={
+ support:{name:'Ticket reply agent',team:'Customer Support',tier:'T2',st:[['Evals','92% on 200 past tickets (needs 90%)','ok'],['Budget','6k tokens per run, loop limit 3','ok'],['Permission review','T2: drafts only, a person sends','ok'],['Canary','5% of tickets for a week, no incidents','ok']]},
+ finance:{name:'Refund agent',team:'Finance Ops',tier:'T3',st:[['Evals','96% on 300 past refunds (needs 95%)','ok'],['Budget','50k tokens per run','ok'],['Permission review','T3 moves money: waiting for the Finance approver','wait'],['Canary','refunds over $100 go to a person','ok']]},
+ marketing:{name:'Campaign copy agent',team:'Marketing',tier:'T1',st:[['Evals','Blocked: its success signal agrees with human audit only 59% (needs 85%)','fail']]},
+ sales:{name:'Account research agent',team:'Sales Ops (own orchestration)',tier:'T1',st:[['Evals','71% on 100 past accounts (needs 70%)','ok'],['Budget','Blocked: no loop limit; uses 160k tokens per run for 40k of work','fail']]},
+};
+function pRelease(){
+  const r=REL[S.rel]; const done=S.stage>=r.st.length, last=r.st[S.stage-1], blocked=last&&last[2]==='fail', wait=last&&last[2]==='wait';
+  const live=done&&!r.st.some(s=>s[2]==='fail');
+  $('#content').innerHTML=`<div class="row" style="justify-content:space-between"><div><h1>Releases</h1><p class="lead">Every agent goes through the same release checks before it goes live.</p></div>
+   <select id="relSel">${Object.entries(REL).map(([k,v])=>`<option value="${k}">${v.team} · ${v.name}</option>`).join('')}</select></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><b>${r.name}</b><span class="chip c-mut">${r.tier}</span></div>
+   <div class="pipe">${r.st.map((s,i)=>{const st=(s[2]==='wait'&&S.stage>i+1)?'ok':s[2];const cls=i<S.stage?st:(i===S.stage&&!blocked&&!wait?'run':'');const ic=i<S.stage?(st==='ok'?'✅':st==='wait'?'⏳':'⛔'):'○';
+     return `${i?'<div class="arrow">→</div>':''}<div class="stage ${cls}"><div class="t">${ic} ${s[0]}</div><div class="d">${i<S.stage?(st!==s[2]?'Finance approver signed off':s[1]):'not run'}</div></div>`;}).join('')}
+     <div class="arrow">→</div><div class="stage ${live?'ok':''}"><div class="t">${live?'🚀':'○'} Live</div><div class="d">${live?'counts toward the platform metric':'not yet'}</div></div></div>
+   <div class="row" style="margin-top:12px"><button class="btn p" id="run" ${done||blocked?'disabled':''}>${wait?'Approver signed off → continue':S.stage===0?'Run release checks':'Next check'}</button>
+   ${live&&S.rel==='support'?'<button class="btn" id="view">View agent analytics →</button>':''}
+   ${blocked?'<span class="chip c-bad">Blocked: sent to the platform team with the full log</span>':''}</div></div>`;
+  $('#relSel').value=S.rel; $('#relSel').onchange=e=>{S.rel=e.target.value;S.stage=0;pRelease();};
+  $('#run').onclick=()=>{S.stage++;if(S.rel==='support'&&S.stage>=REL.support.st.length)S.created=true;pRelease();};
+  if($('#view'))$('#view').onclick=()=>{go('agent');tourSync();};
+}
+function pAgent(){
+  const s=D.support,w=s[12];
+  $('#content').innerHTML=`<h1>Ticket reply agent</h1><p class="lead">Customer Support · <span class="chip c-ok">Live</span> · T2 · mock quarter, weeks 1–13</p>
+   <div class="grid4"><div class="kpi"><span>Verified outcomes · this week</span><b>${w.vao.toLocaleString()}</b></div><div class="kpi"><span>Verified rate · weeks 9–13</span><b>${Math.round(T('support').rate*100)}%</b></div><div class="kpi"><span>Cost per outcome</span><b>$${(w.cost/w.vao).toFixed(3)}</b></div><div class="kpi"><span>Reopened in 7 days</span><b>${w.reversed}</b></div></div>
+   <div class="card" style="margin-top:12px"><b>Verified outcomes per week</b>${chart(s.map(r=>r.vao),[7])}<span style="color:var(--mut);font-size:12px">w7 (light): platform v2 shipped</span></div>
+   <div class="card"><b>This week: from tickets to verified outcomes</b><table><tr><td>Tickets handled</td><td class="n">${w.items.toLocaleString()}</td></tr><tr><td>Confirmed solved by the ticketing system</td><td class="n">${w.confirmed.toLocaleString()}</td></tr><tr><td>Reopened within 7 days</td><td class="n">−${w.reversed}</td></tr><tr><td>Policy violations</td><td class="n">−${w.violations}</td></tr><tr><td><b>Verified outcomes</b></td><td class="n"><b>${w.vao.toLocaleString()}</b></td></tr></table>
+   <p style="margin:10px 0 0;font-size:13px">Top issue: <b>${(w.items-w.confirmed).toLocaleString()}</b> tickets never confirmed solved. Reopened tickets are added to your eval set automatically.</p></div>`;
+}
+
+/* ---------------- ADMIN ---------------- */
+const MET=[['vao','Verified outcomes'],['tokens','Tokens'],['runs','Runs'],['agents','Agents'],['self_reported','Self-reported done']];
+const tot=(m,w)=>D.teams.reduce((a,t)=>a+(D.series[m][t.key][w]||0),0);
+const fmt=(m,v)=>m==='tokens'?(v/1e6).toFixed(0)+'M':Math.round(v).toLocaleString();
+function pOverview(){
+  const st=S.viewStage||'scale';
+  const m=S.metric,vals=W.map(w=>tot(m,w)),c13=D.teams.reduce((a,t)=>a+(D.cost[t.key+'|13']||0),0);
+  const stageToggle=`<div class="seg" id="stSeg"><button data-st="mvp" class="${st==='mvp'?'on':''}">Phase 1 · MVP (Pass rate)</button><button data-st="scale" class="${st==='scale'?'on':''}">Phase 3 · Scale (Weekly count)</button></div>`;
+  const defRule=`<div class="defbar"><span class="chip c-ok">Success definition</span><span>Counts only when <b>① meets team's business bar</b> (confirmed outside agent) + <b>② zero platform guardrail breaches</b> (permissions · data · budget)</span></div>`;
+  if(st==='mvp'){
+    const dots=Array.from({length:100},(_,i)=>`<i class="${i<90?'ok':''}" title="Migration task #${i+1}: ${i<90?'Passed CI & merged':'Failed / rejected'}"></i>`).join('');
+    $('#content').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:wrap"><div><h1>Overview</h1><p class="lead">Phase 1 · MVP · single workflow (Engineering migration · Slack → Sandbox → CI → PR)</p></div>${stageToggle}</div>
+     <div class="grid4">
+       <div class="kpi ns"><span>Pass rate · MVP lens</span><b>90%</b><small>90 / 100 migration tasks</small></div>
+       <div class="kpi gd"><span>Cost per success</span><b>$0.14</b><small>Guardrail 1 · within budget</small></div>
+       <div class="kpi gd"><span>Expert review time / PR</span><b>5.2 min</b><small>Guardrail 2 · 1 domain reviewer</small></div>
+       <div class="kpi"><span>Guardrail breaches</span><b style="color:var(--ok)">0</b><small>Permissions · data · budget</small></div>
+     </div>
+     ${defRule}
+     <div class="card">
+       <div class="row" style="justify-content:space-between;flex-wrap:wrap"><b>Engineering migration · first 100 tasks</b><span class="chip c-ok">Quality bar met (≥ 90%)</span></div>
+       <div class="dotgrid">${dots}</div>
+       <div class="row" style="gap:18px;font-size:13px;flex-wrap:wrap"><span>Passed &amp; merged: <b>90</b></span><span>Failed CI / review: <b>10</b></span><span style="color:var(--mut)">Single workflow, low volume: gate on quality (pass rate) before scaling to more teams.</span></div>
+     </div>`;
+  } else {
+    $('#content').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:wrap"><div><h1>Overview</h1><p class="lead">Phase 3 · Scale · all 8 teams · mock quarter, weeks 1–13</p></div>${stageToggle}</div>
+     <div class="grid4">
+       <div class="kpi ns"><span>Verified outcomes · w13</span><b>${tot('vao','13').toLocaleString()}</b><small>North star · weekly completed tasks</small></div>
+       <div class="kpi gd"><span>Cost per outcome · w13</span><b>$${(c13/tot('vao','13')).toFixed(2)}</b><small>Guardrail 1 · spend efficiency</small></div>
+       <div class="kpi gd"><span>Human review time / outcome</span><b>6.4 min</b><small>Guardrail 2 · watch review queue</small></div>
+       <div class="kpi"><span>Tokens · w13</span><b>${(tot('tokens','13')/1e6).toFixed(0)}M</b><small>Activity only · ${tot('agents','13')} agents</small></div>
+     </div>
+     ${defRule}
+     <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><b>North star</b><div class="seg" id="mSeg">${MET.map(x=>`<button data-m="${x[0]}" class="${x[0]===m?'on':''}">${x[1]}</button>`).join('')}</div></div>
+     ${chart(vals,[7])}<div class="row" style="gap:18px;font-size:13px;flex-wrap:wrap"><span>w13 vs w1: <b>${(vals[12]/Math.max(vals[0],1)).toFixed(1)}×</b></span><span>w7 (platform v2) vs w6: <b>${vals[6]>=vals[5]?'+':''}${((vals[6]/Math.max(vals[5],1)-1)*100).toFixed(0)}%</b></span><span style="color:var(--mut)">At scale across workflows, averages lose meaning — track weekly verified outcomes + both guardrails.</span></div></div>`;
+    document.querySelectorAll('#mSeg button').forEach(b=>b.onclick=()=>{S.metric=b.dataset.m;pOverview();});
+  }
+  document.querySelectorAll('#stSeg button').forEach(b=>b.onclick=()=>{S.viewStage=b.dataset.st;pOverview();});
+}
+function pTeams(){
+  const rows=D.teams.map(t=>{const v=W.reduce((a,w)=>a+(D.series.vao[t.key][w]||0),0),c=W.reduce((a,w)=>a+(D.cost[t.key+'|'+w]||0),0),tk=W.reduce((a,w)=>a+(D.series.tokens[t.key][w]||0),0);return{t,v,c,tk};});
+  const allTk=rows.reduce((a,r)=>a+r.tk,0);
+  $('#content').innerHTML=`<h1>Teams</h1><p class="lead">Quarter totals by team</p><div class="card"><table><tr><th>Team</th><th>Tier</th><th class="n">Share of tokens</th><th class="n">Verified outcomes</th><th class="n">Verified rate</th><th class="n">$ per outcome</th><th>Flags</th></tr>
+   ${rows.map(r=>`<tr><td><b>${r.t.name}</b></td><td><span class="chip c-mut">${r.t.tier}</span></td><td class="n">${Math.round(r.tk/allTk*100)}%</td><td class="n">${r.v.toLocaleString()}</td><td class="n">${r.t.rate?Math.round(r.t.rate*100)+'%':'–'}</td><td class="n">${r.v?(r.c/r.v).toFixed(2):'–'}</td><td>${r.t.paved?'':'<span class="chip c-warn">own orchestration</span> '}${r.t.sor?'':'<span class="chip c-warn">no system of record</span> '}${r.t.key==='hr'?'<span class="chip c-bad">left in w9</span>':''}</td></tr>`).join('')}</table></div>`;
+}
+function pInsights(){
+  $('#content').innerHTML=`<h1>Insights</h1><p class="lead">What the platform recommends to leadership, computed from the north star (baseline settings). The sandbox checks each one against what really happened.</p>
+   <div class="card"><table><tr><th>#</th><th>Question</th><th>Recommendation</th></tr>${D.decisions.map(d=>`<tr><td>${d.id}</td><td>${d.q}</td><td><b>${d.a}</b></td></tr>`).join('')}</table></div>`;
+}
+function pSignals(){
+  $('#content').innerHTML=`<h1>Success signals</h1><p class="lead">Teams with no system of record register a signal. A person audits a sample every month.</p>
+   ${Object.entries(D.signals).map(([k,vs])=>`<div class="card"><b>${T(k).name}</b><table><tr><th>Version</th><th>From</th><th>Counts as success</th><th class="n">Audit agrees</th><th>Status</th></tr>${vs.map(v=>`<tr><td>v${v.version}</td><td>w${v.from_week}</td><td>${v.version===1?'published with under 30% edits':'"draft opened"'}</td><td class="n">${Math.round(v.audit_precision*100)}%</td><td>${v.audit_precision>=0.85?'<span class="chip c-ok">passes 85%</span>':'<span class="chip c-bad">below 85%</span>'}</td></tr>`).join('')}</table>
+   <p style="font-size:13px;margin:10px 0 0">Verified outcomes: w9 <b>${D.series.vao[k]['9']}</b> → w10 <b>${D.series.vao[k]['10']}</b></p></div>`).join('')}`;
+}
+const POL=[['global','One cap for all (30k/run)'],['tiered','Cap by tier (T3 exempt)'],['by_team','Cap the looping team only']];
+function pCost(){
+  const e=D.policies[S.policy];let b=0,a=0,harm=[];
+  const rows=Object.entries(e).map(([t,v])=>{b+=v.cost_before;a+=v.cost_after;if(v.truth_outcomes_kept<0.9)harm.push(T(t).name);return `<tr><td>${T(t).name}</td><td class="n">$${Math.round(v.cost_before).toLocaleString()}</td><td class="n">$${Math.round(v.cost_after).toLocaleString()}</td><td class="n">${v.truth_outcomes_kept<1?`<span class="chip ${v.truth_outcomes_kept<0.9?'c-bad':'c-warn'}">${Math.round(v.truth_outcomes_kept*100)}%</span>`:'100%'}</td></tr>`;}).join('');
+  $('#content').innerHTML=`<h1>Cost policy</h1><p class="lead">Simulate a token cap on weeks 8–13 before you ship it.</p>
+   <div class="card"><div class="seg" id="pSeg">${POL.map(p=>`<button data-p="${p[0]}" class="${p[0]===S.policy?'on':''}">${p[1]}</button>`).join('')}</div>
+   <div class="grid4" style="margin:12px 0"><div class="kpi"><span>Cost saved</span><b>${Math.round((1-a/b)*100)}%</b></div><div class="kpi"><span>Teams losing real work</span><b style="color:${harm.length?'var(--bad)':'var(--ok)'}">${harm.length}</b></div></div>
+   <table><tr><th>Team</th><th class="n">Cost before</th><th class="n">Cost after</th><th class="n">Real work kept</th></tr>${rows}</table></div>`;
+  document.querySelectorAll('#pSeg button').forEach(x=>x.onclick=()=>{S.policy=x.dataset.p;pCost();});
+}
+const PAGES={agents:pAgents,new:pNew,release:pRelease,agent:pAgent,overview:pOverview,teams:pTeams,insights:pInsights,signals:pSignals,cost:pCost};
+
+/* ---------------- TOUR ---------------- */
+const TOUR=[
+ {role:'team',page:'agents',s:'You lead Customer Support and want an agent to draft ticket replies. Start on your Agents page.',tie:'The platform\'s customers are the teams.'},
+ {role:'team',page:'new',wiz:0,s:'Pick a template. Permissions, budget, evals and measurement come built in.',tie:'Strategy: the paved road.'},
+ {role:'team',page:'new',wiz:1,s:'Choose the agent\'s tools. The platform sets the risk tier from them.',tie:'Permissions scale with risk.'},
+ {role:'team',page:'new',wiz:2,s:'Say which system confirms "done". The agent\'s own "done" doesn\'t count.',tie:'This defines the one metric.'},
+ {role:'team',page:'release',s:'Run the release checks. Then pick another team\'s agent in the dropdown to see a block or a wait.',tie:'Trust is built into the platform.'},
+ {role:'team',page:'agent',s:'After launch, your team sees verified outcomes and what to fix.',tie:'The metric is useful to teams too.'},
+ {role:'admin',page:'overview',s:'Switch roles: you are the platform PM. Toggle the north star to compare numbers.',tie:'One metric: verified agent outcomes.'},
+ {role:'admin',page:'insights',s:'The north star drives these recommendations. Some are wrong; the sandbox finds which.',tie:'A metric is judged by its decisions.'},
+ {role:'admin',page:'cost',s:'Before shipping a cost cap, see whose real work it cuts.',tie:'Guardrails: check every team, not the average.'},
+];
+function tourSync(){renderTour();}
+function applyTour(){const t=TOUR[S.tour];S.role=t.role;S.page=t.page;if(t.wiz!==undefined)S.wiz=t.wiz;if(t.page==='release'){S.rel='support';S.stage=0;}if(t.page==='agent')S.created=true;render();}
+function renderTour(){
+  if(!S.tourOn){$('#tourBox').innerHTML='<button class="btn p tourOpen" id="to">Guided tour</button>';$('#to').onclick=()=>{S.tourOn=true;applyTour();};return;}
+  const t=TOUR[S.tour];
+  $('#tourBox').innerHTML=`<div class="tour"><div class="h"><span>GUIDED TOUR · ${S.tour+1}/${TOUR.length}</span><span class="x" id="tx">hide ✕</span></div><p>${t.s}</p><div class="tie">In your interview answer: <b>${t.tie}</b></div>
+   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="tb" ${S.tour===0?'disabled':''}>Back</button><button class="btn p" id="tn">${S.tour===TOUR.length-1?'Done':'Next'}</button></div></div>`;
+  $('#tx').onclick=()=>{S.tourOn=false;renderTour();};
+  $('#tb').onclick=()=>{S.tour--;applyTour();};
+  $('#tn').onclick=()=>{if(S.tour===TOUR.length-1){S.tourOn=false;renderTour();}else{S.tour++;applyTour();}};
+}
+applyTour();
+</script>
+</body>
+</html>

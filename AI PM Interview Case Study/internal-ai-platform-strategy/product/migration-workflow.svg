@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 888" width="1400" height="888" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1400" height="888" fill="#f7f8fa"/>
+
+  <!-- Title & Subtitle -->
+  <text x="32" y="46" font-size="26" font-weight="700" fill="#111827">Agent Platform: MVP user workflow (Engineering migration)</text>
+  <text x="32" y="74" font-size="14" font-weight="400" fill="#374151">First end-to-end paved road: repeatable, rule-bound, auto-verifiable migrations (framework upgrades, deprecated APIs, schema updates).</text>
+
+  <!-- Legend row (clean, restrained) -->
+  <rect x="32" y="96" width="12" height="12" rx="3" fill="#e6f1fb" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="50" y="106" font-size="12.5" font-weight="500" fill="#374151">Engineer / Expert</text>
+  <rect x="192" y="96" width="12" height="12" rx="3" fill="#eceffd" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="210" y="106" font-size="12.5" font-weight="500" fill="#374151">Platform builds (internal rules)</text>
+  <rect x="424" y="96" width="12" height="12" rx="3" fill="#eef0f2" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="442" y="106" font-size="12.5" font-weight="500" fill="#374151">Platform adopts (off-the-shelf)</text>
+  <rect x="656" y="96" width="12" height="12" rx="3" fill="#dcf7e3" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="674" y="106" font-size="12.5" font-weight="500" fill="#374151">Verified outcome</text>
+
+  <!-- Main Workflow Container -->
+  <rect x="32" y="128" width="1336" height="390" rx="16" fill="#eceffd" fill-opacity="0.48" stroke="#d9dff7" stroke-width="1"/>
+  <text x="56" y="158" font-size="12.5" font-weight="700" fill="#1f2937" letter-spacing="0.5">END-TO-END AGENT WORKFLOW · SLACK TO PR MERGE</text>
+  <text x="456" y="158" font-size="12.5" font-weight="400" fill="#4b5563">Every ring in this loop is required for Phase 1 MVP</text>
+
+  <!-- Station 1: Slack Entry -->
+  <rect x="56" y="180" width="228" height="176" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.7"/>
+  <rect x="56" y="180" width="228" height="32" rx="12" fill="#e6f1fb"/>
+  <rect x="56" y="200" width="228" height="12" fill="#e6f1fb"/>
+  <text x="72" y="201" font-size="12" font-weight="700" fill="#1e40af" letter-spacing="0.4">1 · ENTRY POINT</text>
+  <text x="72" y="238" font-size="16" font-weight="700" fill="#111827">Slack trigger</text>
+  <text x="72" y="262" font-size="13" fill="#374151">Engineer kicks off a</text>
+  <text x="72" y="280" font-size="13" fill="#374151">migration task directly</text>
+  <text x="72" y="298" font-size="13" fill="#374151">inside Slack thread.</text>
+  <line x1="72" y1="318" x2="268" y2="318" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="72" y="340" font-size="12" font-weight="600" fill="#4338ca">Platform: internal entry</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="284" y1="268" x2="318" y2="268" stroke="#374151" stroke-width="1.7" marker-end="url(#ah)"/>
+
+  <!-- Station 2: Sandbox -->
+  <rect x="320" y="180" width="228" height="176" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.7"/>
+  <rect x="320" y="180" width="228" height="32" rx="12" fill="#eef0f2"/>
+  <rect x="320" y="200" width="228" height="12" fill="#eef0f2"/>
+  <text x="336" y="201" font-size="12" font-weight="700" fill="#374151" letter-spacing="0.4">2 · SANDBOX</text>
+  <text x="336" y="238" font-size="16" font-weight="700" fill="#111827">Isolated environment</text>
+  <text x="336" y="262" font-size="13" fill="#374151">Agent runs edits inside</text>
+  <text x="336" y="280" font-size="13" fill="#374151">an ephemeral sandbox</text>
+  <text x="336" y="298" font-size="13" fill="#374151">container (loop + model).</text>
+  <line x1="336" y1="318" x2="532" y2="318" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="336" y="340" font-size="12" font-weight="600" fill="#4b5563">Adopted: OSS / vendor</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="548" y1="268" x2="582" y2="268" stroke="#374151" stroke-width="1.7" marker-end="url(#ah)"/>
+
+  <!-- Station 3: Scoped Identity -->
+  <rect x="584" y="180" width="228" height="176" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.7"/>
+  <rect x="584" y="180" width="228" height="32" rx="12" fill="#eceffd"/>
+  <rect x="584" y="200" width="228" height="12" fill="#eceffd"/>
+  <text x="600" y="201" font-size="12" font-weight="700" fill="#3730a3" letter-spacing="0.4">3 · IDENTITY</text>
+  <text x="600" y="238" font-size="16" font-weight="700" fill="#111827">Scoped repo token</text>
+  <text x="600" y="262" font-size="13" fill="#374151">Access restricted strictly</text>
+  <text x="600" y="280" font-size="13" fill="#374151">to the target repository.</text>
+  <text x="600" y="298" font-size="13" fill="#374151">Zero lateral movement.</text>
+  <line x1="600" y1="318" x2="796" y2="318" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="600" y="340" font-size="12" font-weight="600" fill="#4338ca">Platform: identity &amp; auth</text>
+
+  <!-- Blocked perimeter callout beneath Station 3 -->
+  <line x1="698" y1="356" x2="698" y2="380" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-red)"/>
+  <rect x="568" y="384" width="260" height="58" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="584" y="408" font-size="13" font-weight="700" fill="#9a3412">Other repos &amp; prod systems</text>
+  <text x="584" y="428" font-size="12.5" fill="#7c2d12">Blocked by policy · 403 Forbidden</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="812" y1="268" x2="846" y2="268" stroke="#374151" stroke-width="1.7" marker-end="url(#ah)"/>
+
+  <!-- Station 4: CI Verification -->
+  <rect x="848" y="180" width="228" height="176" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.7"/>
+  <rect x="848" y="180" width="228" height="32" rx="12" fill="#eceffd"/>
+  <rect x="848" y="200" width="228" height="12" fill="#eceffd"/>
+  <text x="864" y="201" font-size="12" font-weight="700" fill="#3730a3" letter-spacing="0.4">4 · CI GATE</text>
+  <text x="864" y="238" font-size="16" font-weight="700" fill="#111827">Automated tests</text>
+  <text x="864" y="262" font-size="13" fill="#374151">Runs full repo test suite</text>
+  <text x="864" y="280" font-size="13" fill="#374151">automatically. Failed runs</text>
+  <text x="864" y="298" font-size="13" fill="#374151">retry or stop before PR.</text>
+  <line x1="864" y1="318" x2="1060" y2="318" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="864" y="340" font-size="12" font-weight="600" fill="#4338ca">Platform: CI + eval hook</text>
+
+  <!-- Retry loop note routed cleanly below 403 box -->
+  <path d="M 962 356 V 478 H 434 V 358" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  <rect x="602" y="460" width="192" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="698" y="481" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">Test fails → retry in sandbox</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="1076" y1="268" x2="1110" y2="268" stroke="#2f855a" stroke-width="1.9" marker-end="url(#ah-green)"/>
+
+  <!-- Station 5: PR + Expert Review -->
+  <rect x="1112" y="180" width="232" height="176" rx="12" fill="#dcf7e3" stroke="#2f855a" stroke-width="1.8"/>
+  <rect x="1112" y="180" width="232" height="32" rx="12" fill="#bbf0ca"/>
+  <rect x="1112" y="200" width="232" height="12" fill="#bbf0ca"/>
+  <text x="1128" y="201" font-size="12" font-weight="700" fill="#166534" letter-spacing="0.4">5 · APPROVAL &amp; MERGE</text>
+  <text x="1128" y="238" font-size="16" font-weight="700" fill="#111827">PR + expert review</text>
+  <text x="1128" y="262" font-size="13" fill="#1f2937">Agent opens a clean PR.</text>
+  <text x="1128" y="280" font-size="13" fill="#1f2937">Designated domain expert</text>
+  <text x="1128" y="298" font-size="13" fill="#1f2937">audits &amp; merges to main.</text>
+  <line x1="1128" y1="318" x2="1328" y2="318" stroke="#86efac" stroke-width="1"/>
+  <text x="1128" y="340" font-size="12" font-weight="700" fill="#166534">Counts as 1 verified task</text>
+
+  <!-- Verified counter pill beneath Station 5 -->
+  <line x1="1228" y1="356" x2="1228" y2="386" stroke="#2f855a" stroke-width="1.6" marker-end="url(#ah-green)"/>
+  <rect x="1104" y="390" width="248" height="60" rx="10" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="1120" y="415" font-size="13" font-weight="700" fill="#166534">Merged &amp; within guardrails</text>
+  <text x="1120" y="435" font-size="12.5" fill="#374151">Logs cost + human review time</text>
+
+  <!-- Bottom Left: Phase 1 MVP Criteria & Co-build -->
+  <g transform="translate(0, 44)">
+  <rect x="32" y="504" width="652" height="304" rx="16" fill="#e6f1fb"/>
+  <text x="56" y="534" font-size="12.5" font-weight="700" fill="#1f2937" letter-spacing="0.5">PHASE 1 · MVP EXIT CRITERIA &amp; TEAM CO-BUILD</text>
+
+  <rect x="56" y="552" width="292" height="232" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="74" y="582" font-size="15.5" font-weight="700" fill="#111827">Two MVP exit standards</text>
+  <text x="74" y="614" font-size="13.5" font-weight="700" fill="#1e40af">1. End-to-end execution</text>
+  <text x="74" y="634" font-size="13" fill="#374151">One real workflow completes</text>
+  <text x="74" y="652" font-size="13" fill="#374151">from Slack to merged PR.</text>
+  <text x="74" y="692" font-size="13.5" font-weight="700" fill="#1e40af">2. Pre-defined quality bar</text>
+  <text x="74" y="712" font-size="13" fill="#374151">Pass rate hits target (e.g.</text>
+  <text x="74" y="730" font-size="13" fill="#374151">90 / 100 migration tasks = 90%)</text>
+  <text x="74" y="748" font-size="13" fill="#374151">with zero guardrail breaches.</text>
+
+  <rect x="368" y="552" width="292" height="232" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="386" y="582" font-size="15.5" font-weight="700" fill="#111827">Engineering team provides</text>
+  <text x="386" y="614" font-size="13.5" font-weight="700" fill="#1e40af">1. High-coverage tasks</text>
+  <text x="386" y="634" font-size="13" fill="#374151">Pick migrations with full CI test</text>
+  <text x="386" y="652" font-size="13" fill="#374151">coverage and bounded blast radius.</text>
+  <text x="386" y="684" font-size="13.5" font-weight="700" fill="#1e40af">2. Definition of success</text>
+  <text x="386" y="704" font-size="13" fill="#374151">Own what "correct" looks like.</text>
+  <text x="386" y="736" font-size="13.5" font-weight="700" fill="#1e40af">3. Named expert reviewer</text>
+  <text x="386" y="756" font-size="13" fill="#374151">Reviews every agent PR in MVP.</text>
+
+  <!-- Bottom Right: Phased Rollout & Measurement Shift -->
+  <rect x="716" y="504" width="652" height="304" rx="16" fill="#eef0f2"/>
+  <text x="740" y="534" font-size="12.5" font-weight="700" fill="#1f2937" letter-spacing="0.5">PHASED ROLLOUT · SCOPE &amp; METRIC EVOLUTION</text>
+
+  <!-- Phase 1 card -->
+  <rect x="740" y="552" width="192" height="232" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="756" y="580" font-size="12" font-weight="700" fill="#4338ca" letter-spacing="0.4">PHASE 1 · MVP</text>
+  <text x="756" y="606" font-size="15.5" font-weight="700" fill="#111827">Prove 1 loop</text>
+  <text x="756" y="632" font-size="13" fill="#374151">Single engineering</text>
+  <text x="756" y="650" font-size="13" fill="#374151">migration workflow</text>
+  <text x="756" y="668" font-size="13" fill="#374151">end-to-end.</text>
+  <line x1="756" y1="696" x2="916" y2="696" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="756" y="720" font-size="12" font-weight="700" fill="#4b5563">PRIMARY LENS</text>
+  <text x="756" y="742" font-size="13.5" font-weight="700" fill="#111827">Pass rate (quality)</text>
+  <text x="756" y="762" font-size="12.5" fill="#4b5563">e.g. 90 / 100 = 90%</text>
+
+  <!-- Phase 2 card -->
+  <rect x="948" y="552" width="192" height="232" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="964" y="580" font-size="12" font-weight="700" fill="#4b5563" letter-spacing="0.4">PHASE 2 · HARDEN</text>
+  <text x="964" y="606" font-size="15.5" font-weight="700" fill="#111827">Control quality</text>
+  <text x="964" y="632" font-size="13" fill="#374151">Add cost caps,</text>
+  <text x="964" y="650" font-size="13" fill="#374151">tool gateway, and</text>
+  <text x="964" y="668" font-size="13" fill="#374151">reliability controls.</text>
+  <line x1="964" y1="696" x2="1124" y2="696" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="964" y="720" font-size="12" font-weight="700" fill="#4b5563">GUARDRAILS</text>
+  <text x="964" y="742" font-size="13.5" font-weight="700" fill="#111827">Cost / success</text>
+  <text x="964" y="762" font-size="12.5" fill="#4b5563">Review time / PR</text>
+
+  <!-- Phase 3 card -->
+  <rect x="1156" y="552" width="192" height="232" rx="12" fill="#dcf7e3" stroke="#2f855a" stroke-width="1.6"/>
+  <text x="1172" y="580" font-size="12" font-weight="700" fill="#166534" letter-spacing="0.4">PHASE 3 · SCALE</text>
+  <text x="1172" y="606" font-size="15.5" font-weight="700" fill="#111827">Multi-team</text>
+  <text x="1172" y="632" font-size="13" fill="#1f2937">Self-serve agent</text>
+  <text x="1172" y="650" font-size="13" fill="#1f2937">creation + lighter</text>
+  <text x="1172" y="668" font-size="13" fill="#1f2937">human review load.</text>
+  <line x1="1172" y1="696" x2="1332" y2="696" stroke="#86efac" stroke-width="1"/>
+  <text x="1172" y="720" font-size="12" font-weight="700" fill="#166534">NORTH STAR</text>
+  <text x="1172" y="742" font-size="13.5" font-weight="700" fill="#111827">Weekly completed</text>
+  <text x="1172" y="762" font-size="12.5" fill="#166534">tasks (ROI baseline)</text>
+  </g>
+</svg>

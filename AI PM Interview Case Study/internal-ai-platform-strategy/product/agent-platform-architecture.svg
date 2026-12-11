@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1200" width="1400" height="1200" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<rect width="1400" height="1200" fill="#f7f8fa"/>
+<text x="24" y="44" font-size="26" font-weight="700" fill="#111827" text-anchor="start" >Agent Platform: reference architecture</text>
+<text x="24" y="72" font-size="14" font-weight="400" fill="#374151" text-anchor="start" >Teams own the job. The platform builds what is specific to this company and adopts what is generic.</text>
+<rect x="24" y="96" width="1312" height="172" rx="16" fill="#e6f1fb"/>
+<text x="52" y="126" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.4">TEAMS OWN</text>
+<rect x="52" y="140" width="296" height="104" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="68" y="170" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >The agent's job</text>
+<text x="68" y="192" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >prompts, task logic, domain tools</text>
+<rect x="372" y="140" width="296" height="104" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="388" y="170" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Eval cases</text>
+<text x="388" y="192" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >seeded from their own production</text>
+<text x="388" y="210" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >failures</text>
+<rect x="692" y="140" width="296" height="104" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="708" y="170" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >The outcome signal</text>
+<text x="708" y="192" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >which system confirms "done"</text>
+<rect x="1012" y="140" width="296" height="104" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="1028" y="170" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Escape hatch (allowed)</text>
+<text x="1028" y="192" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >own orchestration via an adapter,</text>
+<text x="1028" y="210" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >same contract</text>
+<line x1="680" y1="270" x2="680" y2="310" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="692" y="295" font-size="12.5" font-weight="500" fill="#374151" text-anchor="start" >deploy through the gates</text>
+<rect x="24" y="312" width="1312" height="516" rx="16" fill="#eceffd"/>
+<text x="52" y="342" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.4">PLATFORM BUILDS</text>
+<text x="191.0" y="342" font-size="13" font-weight="400" fill="#4b5563" text-anchor="start" >specific to this company</text>
+<text x="52" y="372" font-size="12" font-weight="700" fill="#374151" text-anchor="start" letter-spacing="0.6">BUILD</text>
+<rect x="52" y="384" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="68" y="414" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Entry points</text>
+<text x="68" y="436" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >Slack, web, CLI, schedules, events</text>
+<rect x="372" y="384" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="388" y="414" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Workflow orchestration</text>
+<text x="388" y="436" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >deterministic steps mixed with</text>
+<text x="388" y="454" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >agent steps</text>
+<rect x="692" y="384" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="708" y="414" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Templates</text>
+<text x="708" y="436" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >tickets, reconciliations, code changes</text>
+<rect x="1012" y="384" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="1028" y="414" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Eval harness + gates</text>
+<text x="1028" y="436" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >G1 evals, G2 permissions, G3 canary</text>
+<text x="52" y="520" font-size="12" font-weight="700" fill="#374151" text-anchor="start" letter-spacing="0.6">TRUST AND CONTROL</text>
+<rect x="52" y="532" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="68" y="562" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Tool + data gateway</text>
+<text x="68" y="584" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >connectors to internal systems;</text>
+<text x="68" y="602" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >permission check and log on every call</text>
+<rect x="372" y="532" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="388" y="562" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Identity + permission tiers</text>
+<text x="388" y="584" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >T0 read-only … T3 moves money</text>
+<text x="388" y="602" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >(named approver); acts on behalf</text>
+<text x="388" y="620" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >of the user</text>
+<rect x="692" y="532" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="708" y="562" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Policy + audit log</text>
+<text x="708" y="584" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >every action traceable</text>
+<rect x="1012" y="532" width="296" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="1028" y="562" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Run controls + model gateway</text>
+<text x="1028" y="584" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >token budgets, loop caps, retries,</text>
+<text x="1028" y="602" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >rollback; model routing and caching</text>
+<text x="52" y="668" font-size="12" font-weight="700" fill="#374151" text-anchor="start" letter-spacing="0.6">MEASURE</text>
+<rect x="52" y="680" width="616" height="104" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="68" y="710" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Observability</text>
+<text x="68" y="732" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >traces of every run feed the teams' eval cases and the failure clusters</text>
+<rect x="692" y="680" width="616" height="104" rx="12" fill="#dcf7e3" stroke="#2f855a" stroke-width="1.5"/>
+<text x="708" y="710" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Measurement (VAO)</text>
+<text x="708" y="732" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >confirmed by a system of record · not reversed within its window ·</text>
+<text x="708" y="750" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >within policy and budget. Guardrails: cost per outcome, human review</text>
+<text x="708" y="768" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >time per outcome, Sev-1 count. Thresholds are assumptions per team.</text>
+<line x1="500" y1="830" x2="500" y2="870" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="512" y="855" font-size="12.5" font-weight="500" fill="#374151" text-anchor="start" >runs on</text>
+<line x1="1100" y1="830" x2="1100" y2="870" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1090" y="855" font-size="12.5" font-weight="500" fill="#374151" text-anchor="end" >actions via the tool gateway</text>
+<line x1="1200" y1="870" x2="1200" y2="830" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1212" y="855" font-size="12.5" font-weight="500" fill="#374151" text-anchor="start" >confirm or reverse</text>
+<rect x="24" y="872" width="952" height="172" rx="16" fill="#eef0f2"/>
+<text x="52" y="902" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.4">PLATFORM ADOPTS</text>
+<text x="191.0" y="902" font-size="13" font-weight="400" fill="#4b5563" text-anchor="start" >generic, off the shelf</text>
+<rect x="52" y="916" width="215" height="104" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="68" y="946" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Agent loop</text>
+<text x="68" y="968" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >open source or vendor</text>
+<text x="68" y="986" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >harness: goose, OpenCode,</text>
+<text x="68" y="1004" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >LangGraph, Claude Code</text>
+<rect x="283" y="916" width="215" height="104" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="299" y="946" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Models</text>
+<text x="299" y="968" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >bought from model</text>
+<text x="299" y="986" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >providers, swappable</text>
+<text x="299" y="1004" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >per task</text>
+<rect x="514" y="916" width="215" height="104" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="530" y="946" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Sandbox</text>
+<text x="530" y="968" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >depends: buy (Modal),</text>
+<text x="530" y="986" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >build (Firecracker), or</text>
+<text x="530" y="1004" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >reuse dev environments</text>
+<rect x="745" y="916" width="215" height="104" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="761" y="946" font-size="16" font-weight="700" fill="#111827" text-anchor="start" >Trace tooling</text>
+<text x="761" y="968" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >e.g. OpenTelemetry;</text>
+<text x="761" y="986" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >trace schema and eval</text>
+<text x="761" y="1004" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >datasets stay yours</text>
+<rect x="1000" y="872" width="336" height="172" rx="16" fill="#e9edf5"/>
+<text x="1024" y="902" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.4">SYSTEMS OF RECORD</text>
+<text x="1024" y="920" font-size="12.5" font-weight="400" fill="#4b5563" text-anchor="start" >outside the agent's control</text>
+<text x="1024" y="946" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >ticketing · ledger · source control · CRM ·</text>
+<text x="1024" y="964" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >HR case system · data warehouse</text>
+<text x="1024" y="990" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >They confirm or reverse each work item.</text>
+<text x="1024" y="1008" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >The platform reads them; the agent</text>
+<text x="1024" y="1026" font-size="13" font-weight="400" fill="#374151" text-anchor="start" >can't write the verdict.</text>
+<rect x="24" y="1088" width="1312" height="84" rx="16" fill="#fbf1d3"/>
+<text x="52" y="1118" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.4">LEADERSHIP</text>
+<text x="52" y="1146" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" >Console: north star by team, recommendations (template, cost, signals, policy, roadmap), weekly note written by a model from the platform's numbers.</text>
+<path d="M1308,732 H1368 V1130 H1339" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1386" y="935" font-size="12.5" font-weight="500" fill="#374151" text-anchor="middle" transform="rotate(90 1386 935)">outcome numbers</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmMjk1N2I2MC03YmRjLTQ0YWMtODI3OS1jYTgzYTYyMTM2ZTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJw5Q1jMYf880g2F8Q2geagAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNWEwZWI5NC1hZDE3LTQ2YjUtYWIyMy02NzBiYWMzODExNmJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoMP3l/AkEQkJnhkROJNjAJgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggbPNc/sqvCaRXBgn22aVZVbsaxBghZBhd6vvnQQwCpXGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDdp/VolahvYEucGwtXsoKQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDy+lgMPPYZgj0kc5429kb7srXr4htmVqjHsSm/x6SZSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTOFZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmYyOTU3YjYwLTdiZGMtNDRhYy04Mjc5LWNhODNhNjIxMzZlMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU0NGE5NWIzLTVkYTEtNGRmMi04NTQ1LTBlMDE3ZjIzYmIyMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBs81z+yq8JpFcGCfbZpVlVuxrEGCFkGF3q++dBDAKlcaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggFg4V44SQycekeLDX9+hN82VWaGdCnJshJRtv6IwkP+KiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggq3s+pESJRCNfnMO+5faFf+E67wPIgju+I/KFeWgMdPx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQF1DBOh67R0HpvQWOCnN/FMWxI2RO3UTtUPd9M8kI7CHzERo0MzeFWIOQxKBLaR5G2U9jduD27bK1DCg8HmQ82k=</c2pa:manifest></metadata></svg>

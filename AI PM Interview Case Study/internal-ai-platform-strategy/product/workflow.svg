@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .h{font-size:14px;font-weight:700;fill:#0f172a} .s{font-size:11px;fill:#475569} .t{font-size:12px;fill:#0f172a}
+      .ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .code{fill:#f8fafc;stroke:#334155} .llm{fill:#f5f3ff;stroke:#7c3aed} .human{fill:#e0f2fe;stroke:#0284c7}
+      .bc{fill:#e2e8f0}.bct{font-size:9.5px;font-weight:800;fill:#334155} .bl{fill:#ede9fe;stroke:#7c3aed;stroke-width:.8}.blt{font-size:9.5px;font-weight:800;fill:#6d28d9}
+      .bh{fill:#bae6fd}.bht{font-size:9.5px;font-weight:800;fill:#075985}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="30" y="38" font-size="20" font-weight="800" fill="#0f172a">Agent Platform: from idea to production, and how the platform measures itself</text>
+  <text x="30" y="60" class="s">Concept for interview practice. Each step is tagged by who decides it.</text>
+  <g transform="translate(30,74)"><rect width="40" height="15" rx="4" class="bc"/><text x="6" y="11" class="bct">CODE</text><text x="46" y="12" class="s">deterministic rules</text></g>
+  <g transform="translate(200,74)"><rect width="34" height="15" rx="4" class="bl"/><text x="7" y="11" class="blt">LLM</text><text x="40" y="12" class="s">language only, never a number or a permission</text></g>
+  <g transform="translate(500,74)"><rect width="46" height="15" rx="4" class="bh"/><text x="5" y="11" class="bht">HUMAN</text><text x="52" y="12" class="s">a person decides (the team, or a named approver)</text></g>
+
+  <text x="30" y="128" font-size="16" font-weight="800" fill="#0f172a">A. A team ships an agent</text>
+  <g>
+    <rect x="30" y="140" width="160" height="78" rx="10" class="human"/><text x="44" y="164" class="h">1 Pick a template</text><text x="44" y="182" class="s">ticket, reconciliation,</text><text x="44" y="196" class="s">code change ...</text>
+    <rect x="137" y="199" width="46" height="15" rx="4" class="bh"/><text x="140" y="210" class="bht">HUMAN</text>
+
+    <rect x="210" y="140" width="190" height="78" rx="10" class="code"/><text x="224" y="164" class="h">2 Declare the signal</text><text x="224" y="182" class="s">which system confirms "done"?</text><text x="224" y="196" class="s">none? register a signal + audit</text>
+    <rect x="352" y="199" width="40" height="15" rx="4" class="bc"/><text x="357" y="210" class="bct">CODE</text>
+
+    <rect x="420" y="140" width="160" height="78" rx="10" class="code"/><text x="434" y="164" class="h">3 Eval gate G1</text><text x="434" y="182" class="s">past cases; bar by tier</text><text x="434" y="196" class="s">T2 90%, T3 95%</text>
+    <rect x="532" y="199" width="40" height="15" rx="4" class="bc"/><text x="537" y="210" class="bct">CODE</text>
+
+    <rect x="600" y="140" width="180" height="78" rx="10" class="code"/><text x="614" y="164" class="h">4 Permissions G2</text><text x="614" y="182" class="s">granted by risk tier;</text><text x="614" y="196" class="s">T3 needs a named approver</text>
+    <rect x="688" y="199" width="40" height="15" rx="4" class="bc"/><text x="693" y="210" class="bct">CODE</text>
+    <rect x="732" y="199" width="42" height="15" rx="4" class="bh"/><text x="734" y="210" class="bht">HUMAN</text>
+
+    <rect x="800" y="140" width="160" height="78" rx="10" class="code"/><text x="814" y="164" class="h">5 Canary G3</text><text x="814" y="182" class="s">5% of traffic, 1 week</text><text x="814" y="196" class="s">no Sev-1, rate holds</text>
+    <rect x="912" y="199" width="40" height="15" rx="4" class="bc"/><text x="917" y="210" class="bct">CODE</text>
+
+    <rect x="980" y="140" width="190" height="78" rx="10" class="code"/><text x="994" y="164" class="h">6 Production</text><text x="994" y="182" class="s">budgets + loop caps enforced;</text><text x="994" y="196" class="s">counts toward the north star</text>
+    <rect x="1122" y="199" width="40" height="15" rx="4" class="bc"/><text x="1127" y="210" class="bct">CODE</text>
+
+    <path d="M190 179 H208" class="ln"/><path d="M400 179 H418" class="ln"/><path d="M580 179 H598" class="ln"/><path d="M780 179 H798" class="ln"/><path d="M960 179 H978" class="ln"/>
+
+    <rect x="420" y="246" width="540" height="54" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="434" y="268" class="h">Gate fails or Sev-1 in production</text><text x="434" y="286" class="s">no promotion / automatic rollback; the case and its gate log go to a person on the platform team</text>
+    <rect x="872" y="252" width="40" height="15" rx="4" class="bc"/><text x="877" y="263" class="bct">CODE</text>
+    <rect x="914" y="252" width="42" height="15" rx="4" class="bh"/><text x="916" y="263" class="bht">HUMAN</text>
+    <path d="M500 218 V244" class="ln"/><path d="M1075 218 C1075 270 990 273 962 273" class="ln"/>
+  </g>
+
+  <text x="30" y="350" font-size="16" font-weight="800" fill="#0f172a">B. Every week: how a team's work becomes the north star (VAO)</text>
+  <g>
+    <rect x="30" y="364" width="170" height="86" rx="10" class="code"/><text x="44" y="388" class="h">Work items</text><text x="44" y="406" class="s">distinct ids from the system</text><text x="44" y="420" class="s">of record (dedupe: split</text><text x="44" y="434" class="s">tasks count once)</text>
+    <rect x="220" y="364" width="170" height="86" rx="10" class="code"/><text x="234" y="388" class="h">Confirmed</text><text x="234" y="406" class="s">by a system the agent</text><text x="234" y="420" class="s">doesn't control</text>
+    <rect x="410" y="364" width="170" height="86" rx="10" class="code"/><text x="424" y="388" class="h">Not reversed</text><text x="424" y="406" class="s">within the window for its</text><text x="424" y="420" class="s">kind of work</text>
+    <rect x="600" y="364" width="170" height="86" rx="10" class="code"/><text x="614" y="388" class="h">Within policy</text><text x="614" y="406" class="s">no violations, inside its</text><text x="614" y="420" class="s">token budget</text>
+    <rect x="790" y="364" width="170" height="86" rx="10" class="code"/><text x="804" y="388" class="h">Audit-calibrated</text><text x="804" y="406" class="s">signal versions below 85%</text><text x="804" y="420" class="s">audit agreement don't count</text>
+    <rect x="980" y="364" width="190" height="86" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="994" y="388" class="h">VAO</text><text x="994" y="406" class="s">verified agent outcomes,</text><text x="994" y="420" class="s">per team, per week</text>
+    <path d="M200 407 H218" class="ln"/><path d="M390 407 H408" class="ln"/><path d="M580 407 H598" class="ln"/><path d="M770 407 H788" class="ln"/><path d="M960 407 H978" class="ln"/>
+    <text x="30" y="472" class="s">Every box in B is CODE: a metric must be auditable and reproducible.</text>
+
+    <rect x="220" y="490" width="360" height="70" rx="10" class="llm"/><text x="234" y="514" class="h">No system of record? LLM judge</text><text x="234" y="532" class="s">"was the agent's draft really used?" (Marketing),</text><text x="234" y="546" class="s">calibrated monthly against human labels</text>
+    <rect x="530" y="496" width="34" height="15" rx="4" class="bl"/><text x="537" y="507" class="blt">LLM</text>
+    <path d="M400 490 V452" class="ln"/>
+    <rect x="790" y="490" width="380" height="70" rx="10" class="human"/><text x="804" y="514" class="h">Human audit</text><text x="804" y="532" class="s">samples each signal version; sets its precision</text>
+    <rect x="1114" y="496" width="46" height="15" rx="4" class="bh"/><text x="1117" y="507" class="bht">HUMAN</text>
+    <path d="M875 490 V452" class="ln"/>
+  </g>
+
+  <text x="30" y="610" font-size="16" font-weight="800" fill="#0f172a">C. Leadership</text>
+  <rect x="30" y="622" width="560" height="70" rx="10" class="code"/><text x="44" y="646" class="h">Console recommendations</text><text x="44" y="664" class="s">which team to template, what drives cost, accept a signal, ship a policy, roadmap order</text>
+  <rect x="542" y="628" width="40" height="15" rx="4" class="bc"/><text x="547" y="639" class="bct">CODE</text>
+  <rect x="610" y="622" width="560" height="70" rx="10" class="llm"/><text x="624" y="646" class="h">Weekly note to the CTO</text><text x="624" y="664" class="s">the model writes it; every number must come from the platform (validator)</text>
+  <rect x="1128" y="628" width="34" height="15" rx="4" class="bl"/><text x="1135" y="639" class="blt">LLM</text>
+  <path d="M1075 452 C1075 600 320 590 310 620" class="ln"/>
+  <text x="30" y="730" class="s">Rule: the model talks, the code decides. Metric definitions, rankings, budgets and permissions never come from a model.</text>
+</svg>
